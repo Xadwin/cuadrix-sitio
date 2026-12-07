@@ -4,7 +4,7 @@ import Captura from "../components/Captura.astro";
 ---
 <Base
   titulo="Novedades de Cuadrix: lo nuevo en cada versión"
-  descripcion="Lo nuevo en cada versión de Cuadrix, el programa para despachos contables. La 0.1.5 afina las notificaciones y el correo de entrada; la 0.1.4 trajo notificaciones y un tutorial de bienvenida."
+  descripcion="Lo nuevo en cada versión de Cuadrix, el programa para despachos contables. La 0.1.6 reconoce más documentos por el nombre del archivo y permite pedir la IA por WhatsApp; la 0.1.5 afinó las notificaciones y el correo de entrada."
 >
 <main id="contenido">
   <section class="doc-hero">
@@ -25,6 +25,7 @@ import Captura from "../components/Captura.astro";
       <div class="doc-grid">
         <nav class="doc-toc" aria-label="En esta página">
           <p class="t-label">En esta página</p>
+          <a href="#v0-1-6">Versión 0.1.6</a>
           <a href="#v0-1-5">Versión 0.1.5</a>
           <a href="#v0-1-4">Versión 0.1.4</a>
           <a href="#v0-1-3">Versión 0.1.3</a>
@@ -33,6 +34,15 @@ import Captura from "../components/Captura.astro";
           <a href="#v0-1-0">Versión 0.1.0</a>
         </nav>
         <div class="prose">
+          <article class="release" id="v0-1-6">
+            <h2>Versión 0.1.6</h2>
+            <p class="doc-meta"><time datetime="2026-12-06">6 de diciembre de 2026</time></p>
+            <ul>
+              <li><strong>Correo de entrada.</strong> Cuadrix reconoce por el nombre del archivo los documentos de todas las plantillas, como ya lo hacía con la planilla PILA. Por ejemplo: «F220» o «certificado de ingresos y retenciones», «F210», «ReteIVA», «AFC», «medicina prepagada», «FE recibidas», «facturación», «desprendibles», «estado de cuenta» y «conteo de mercancía».</li>
+              <li>Cuando un nombre puede ser de dos documentos, como «rete fuente proveedores», el archivo queda por revisar en lugar de guardarse en el documento equivocado.</li>
+              <li><strong>IA incluida.</strong> El acceso a la IA se pide desde Configuración › IA incluida con Cuadrix: el programa prepara la solicitud, usted la revisa y la envía por WhatsApp, y le respondemos con su código de acceso personal.</li>
+            </ul>
+          </article>
           <article class="release" id="v0-1-5">
             <h2>Versión 0.1.5</h2>
             <p class="doc-meta"><time datetime="2026-12-06">6 de diciembre de 2026</time></p>
