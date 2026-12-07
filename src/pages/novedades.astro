@@ -4,7 +4,7 @@ import Captura from "../components/Captura.astro";
 ---
 <Base
   titulo="Novedades de Cuadrix: lo nuevo en cada versión"
-  descripcion="Lo nuevo en cada versión de Cuadrix, el programa para despachos contables. La 0.1.6 reconoce más documentos por el nombre del archivo y permite pedir la IA por WhatsApp; la 0.1.5 afinó las notificaciones y el correo de entrada."
+  descripcion="Lo nuevo en cada versión de Cuadrix, el programa para despachos contables. La 0.1.7 conecta la IA incluida; la 0.1.6 reconoce más documentos por el nombre del archivo y permite pedir la IA por WhatsApp."
 >
 <main id="contenido">
   <section class="doc-hero">
@@ -25,6 +25,7 @@ import Captura from "../components/Captura.astro";
       <div class="doc-grid">
         <nav class="doc-toc" aria-label="En esta página">
           <p class="t-label">En esta página</p>
+          <a href="#v0-1-7">Versión 0.1.7</a>
           <a href="#v0-1-6">Versión 0.1.6</a>
           <a href="#v0-1-5">Versión 0.1.5</a>
           <a href="#v0-1-4">Versión 0.1.4</a>
@@ -34,6 +35,14 @@ import Captura from "../components/Captura.astro";
           <a href="#v0-1-0">Versión 0.1.0</a>
         </nav>
         <div class="prose">
+          <article class="release" id="v0-1-7">
+            <h2>Versión 0.1.7</h2>
+            <p class="doc-meta"><time datetime="2026-12-07">7 de diciembre de 2026</time></p>
+            <ul>
+              <li><strong>IA incluida conectada.</strong> Cuadrix ya sabe a qué servicio conectarse. Cuando le entregamos su código de acceso, lo escribe en Configuración › IA incluida con Cuadrix y el asistente responde con Claude Haiku y Cuadrix lee facturas en foto o PDF.</li>
+              <li>Sin código, el asistente sigue funcionando con la ayuda local, sin internet.</li>
+            </ul>
+          </article>
           <article class="release" id="v0-1-6">
             <h2>Versión 0.1.6</h2>
             <p class="doc-meta"><time datetime="2026-12-06">6 de diciembre de 2026</time></p>
