@@ -31,7 +31,7 @@ export default function HeroCaptura() {
           sizes="(min-width: 1024px) 900px, 640px"
           width={inicio.width}
           height={inicio.height}
-          alt="La pantalla de Inicio de Cuadrix: faltan 17 documentos de 7 clientes, una solicitud vencida y dos vencimientos DIAN de la semana"
+          alt="La pantalla de Inicio de Cuadrix: faltan 18 documentos de 7 clientes, una solicitud vencida y dos vencimientos DIAN de la semana"
           fetchPriority="high"
           decoding="async"
         />

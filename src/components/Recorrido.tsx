@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { fuente } from "../data/capturas";
 
-// Recorrido por las pantallas reales de Cuadrix 0.1.5. Cambia solo cuando el contador elige una
+// Recorrido por las pantallas reales de Cuadrix 0.1.6. Cambia solo cuando el contador elige una
 // pestaña (clic, flechas del teclado o un enlace #pantalla-…); nunca avanza solo.
 type Pantalla = { id: string; img: string; pestana: string; texto: string; alt: string };
 
