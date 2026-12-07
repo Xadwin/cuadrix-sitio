@@ -1,0 +1,8 @@
+// Cloudflare publica el sitio como archivos estáticos: tras `npm run build` sube la carpeta publicar/.
+{
+  "name": "cuadrix-sitio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./publicar"
+  }
+}
