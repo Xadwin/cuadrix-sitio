@@ -8,7 +8,7 @@ mkdirSync(OUT, { recursive: true });
 
 const lista = [
   { nombre: "inicio", src: "01b-inicio-con-avisos.png", anchos: [1800, 1100, 700] },
-  { nombre: "correos", src: "09-correo-entrada.png", crop: { left: 570, top: 380, width: 2050, height: 680 }, anchos: [1000, 600] },
+  { nombre: "correos", src: "09-correo-entrada.png", crop: { left: 528, top: 48, width: 2128, height: 1044 }, anchos: [1000, 600] },
   { nombre: "nueva", src: "11-nueva.png", anchos: [2000, 1200, 800] },
   { nombre: "solicitud", src: "02-solicitud.png", anchos: [2000, 1200, 800] },
   { nombre: "correo-entrada", src: "09-correo-entrada.png", anchos: [2000, 1200, 800] },
@@ -18,6 +18,10 @@ const lista = [
   { nombre: "planes", src: "10-planes.png", crop: { left: 470, top: 0, width: 2230, height: 780 }, anchos: [2000, 1200, 700] },
   { nombre: "nube", src: "09b-configuracion-completa.png", crop: { left: 530, top: 3900, width: 2130, height: 960 }, anchos: [1400, 900, 600] },
   { nombre: "ayuda", src: "12-ayuda.png", anchos: [1600, 1000, 700] },
+  { nombre: "notificaciones", src: "14-notificaciones.png", anchos: [2000, 1200, 800] },
+  { nombre: "campana", src: "14-notificaciones.png", crop: { left: 0, top: 0, width: 2160, height: 1240 }, anchos: [1000, 600] },
+  { nombre: "tutorial", src: "13b-tutorial-correo.png", anchos: [2000, 1200, 800] },
+  { nombre: "tutorial-notificaciones", src: "13c-tutorial-notificaciones.png", anchos: [2000, 1200, 800] },
 ];
 
 for (const c of lista) {

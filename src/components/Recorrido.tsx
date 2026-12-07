@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { fuente } from "../data/capturas";
 
-// Recorrido por las pantallas reales de Cuadrix 0.1.3. Cambia solo cuando el contador elige una
+// Recorrido por las pantallas reales de Cuadrix 0.1.4. Cambia solo cuando el contador elige una
 // pestaña (clic, flechas del teclado o un enlace #pantalla-…); nunca avanza solo.
 type Pantalla = { id: string; img: string; pestana: string; texto: string; alt: string };
 
@@ -27,6 +27,13 @@ const pantallas: Pantalla[] = [
     pestana: "Correo de entrada",
     texto: "Cada 5 minutos Cuadrix lee en solo lectura las respuestas de sus clientes y guarda los adjuntos en la solicitud que corresponde.",
     alt: "El correo de entrada de Cuadrix: los últimos correos de los clientes, cada uno guardado en su solicitud",
+  },
+  {
+    id: "notificaciones",
+    img: "notificaciones",
+    pestana: "Notificaciones",
+    texto: "Lo que suben sus clientes, lo que llega por correo, las solicitudes completas o vencidas y los vencimientos DIAN quedan en la campana. Con Cuadrix abierto, también le sale un aviso de Windows.",
+    alt: "Las notificaciones de Cuadrix: archivos que llegaron por correo y por el enlace del cliente, una solicitud completa y otra vencida",
   },
   {
     id: "calendario",
