@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base
+  titulo="Descargar Cuadrix para Windows 10 y 11"
+  descripcion="Instalador de Cuadrix para Windows 10 y 11 de 64 bits, 140 MB. Requisitos, instalación paso a paso, actualizaciones y dónde quedan sus datos."
+>
+<main id="contenido">
+  <section class="doc-hero">
+    <div class="wrap">
+      <div class="doc-grid doc-grid--hero">
+        <div>
+          <p class="t-label">Versión <span data-dl-version>0.1.3</span></p>
+          <h1>Descargue Cuadrix para Windows</h1>
+          <p class="t-lead">Un instalador para Windows 10 y 11 de 64 bits. Durante el piloto, Cuadrix se usa gratis 30 días y después no se bloquea.</p>
+          
+        </div>
+        <div class="dl-card" id="descarga">
+          <div class="dl-card__file"><img src="assets/icons/windows.svg" alt="" width="40" height="40"><div><b data-dl-name>Cuadrix-Instalador-0.1.3.exe</b><span><span data-dl-size>140 MB</span> · Windows 10 y 11, 64 bits</span></div></div>
+          <a class="btn btn--primary btn--lg" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest/download/Cuadrix-Instalador-0.1.3.exe" data-dl-link>Descargar Cuadrix<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <p class="t-small">Se descarga desde GitHub, donde se publican las versiones de Cuadrix. ¿No empezó? <a class="link" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest">Abrir la página de la versión</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="doc-body">
+    <div class="wrap">
+      <div class="doc-grid">
+        <nav class="doc-toc" aria-label="En esta página">
+          <p class="t-label">En esta página</p>
+          <a href="#requisitos">Requisitos</a>
+          <a href="#instalacion">Instalación</a>
+          <a href="#aviso">El aviso de Windows</a>
+          <a href="#actualizaciones">Actualizaciones</a>
+          <a href="#datos">Sus datos</a>
+          <a href="#desinstalar">Desinstalar</a>
+        </nav>
+        <div class="prose">
+          <h2 id="requisitos">Requisitos</h2>
+          <dl class="spec">
+            <div><dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits</dd></div>
+            <div><dt>Instalador</dt><dd>140 MB</dd></div>
+            <div><dt>Internet</dt><dd>Para correos, copia en la nube, IA y actualizaciones</dd></div>
+            <div><dt>Correo para enviar</dt><dd>Gmail, Outlook u otro con SMTP</dd></div>
+            <div><dt>Mac, Linux y celular</dt><dd>No disponible</dd></div>
+            <div><dt>Sus clientes</dt><dd>No instalan nada: responden por correo o WhatsApp</dd></div>
+          </dl>
+
+          <h2 id="instalacion">Instalación</h2>
+          <ol class="steps-list">
+            <li><div><h3>Descargue el instalador</h3><p>Con el botón de esta página. El archivo queda en la carpeta Descargas.</p></div></li>
+            <li><div><h3>Ábralo con doble clic</h3><p>Si Windows muestra «Windows protegió su PC», elija «Más información» y luego «Ejecutar de todas formas». Abajo explicamos por qué aparece.</p></div></li>
+            <li><div><h3>Espere la ventana «Instalando Cuadrix»</h3><p>Muestra una barra de avance. Al terminar se cierra sola y Cuadrix se abre.</p></div></li>
+            <li><div><h3>Cree la cuenta del despacho</h3><p>Nombre del despacho, correo y contraseña. Ese día empiezan los 30 días del piloto, y las fechas oficiales de la DIAN de diciembre de 2026 y enero de 2027 ya vienen cargadas.</p></div></li>
+          </ol>
+          <p>Lo siguiente es configurar el correo de salida y agregar sus clientes: la <a href="soporte.html#primeros-pasos">guía de primeros pasos</a> lo explica.</p>
+
+          <h2 id="aviso">Por qué aparece «Windows protegió su PC»</h2>
+          <p>Windows muestra ese aviso con los programas nuevos que aún no tienen firma digital. El instalador de Cuadrix todavía no la tiene. El aviso no significa que el archivo tenga un virus, pero sí es una buena razón para descargarlo solo desde esta página.</p>
+          <p class="note">Si su antivirus o su empresa bloquean programas sin firma, escríbanos por <a href="soporte.html#whatsapp">WhatsApp de soporte</a> antes de cambiar cualquier configuración de seguridad.</p>
+
+          <h2 id="actualizaciones">Actualizaciones</h2>
+          <p>Cuadrix se actualiza solo y la actualización es obligatoria, para que todos los despachos tengan las mismas fechas y correcciones.</p>
+          <ul>
+            <li><strong>Al abrir Cuadrix:</strong> si hay una versión nueva, la pantalla de inicio muestra «Actualizando Cuadrix» con el avance y luego el programa se abre ya actualizado.</li>
+            <li><strong>Con Cuadrix abierto:</strong> revisa cada 2 horas. Si hay versión nueva, la descarga y le pide reiniciar: «Actualizar ahora» o «En 10 minutos».</li>
+            <li><strong>Sin internet:</strong> Cuadrix abre normal y revisa la próxima vez.</li>
+            <li><strong>A mano:</strong> «Ayuda › Buscar actualizaciones».</li>
+          </ul>
+          <p>Cuando se puede, solo se descargan las partes que cambiaron. Lo nuevo de cada versión está en <a href="novedades.html">Novedades</a>.</p>
+
+          <h2 id="datos">Dónde quedan sus datos</h2>
+          <p>En su computador, en la carpeta <code>%APPDATA%\Cuadrix\datos</code>, con una copia de seguridad cada día. Actualizar o desinstalar Cuadrix no borra esa carpeta. Si activa la copia en la nube, también quedan en un espacio privado al que solo entra la cuenta del despacho. Más detalles en la <a href="privacidad.html">política de datos</a>.</p>
+
+          <h2 id="desinstalar">Desinstalar</h2>
+          <p>En Windows, abra Configuración › Aplicaciones › Aplicaciones instaladas, busque Cuadrix y elija «Desinstalar». La carpeta de datos se conserva por si vuelve a instalarlo; si quiere eliminarla, bórrela a mano después.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script is:inline slot="scripts">
+// busca el instalador más reciente en GitHub; si no responde, quedan el enlace y los datos de la 0.1.3
+fetch('https://api.github.com/repos/Xadwin/cuadrix-actualizaciones/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(rel => {
+    const exe = (rel.assets || []).find(a => /^Cuadrix-Instalador-.*\.exe$/i.test(a.name));
+    if (!exe) return;
+    const v = (rel.tag_name || '').replace(/^v/, '');
+    document.querySelectorAll('[data-dl-link]').forEach(a => { a.href = exe.browser_download_url; });
+    document.querySelectorAll('[data-dl-name]').forEach(n => { n.textContent = exe.name; });
+    document.querySelectorAll('[data-dl-size]').forEach(n => { n.textContent = Math.round(exe.size / 1e6) + ' MB'; });
+    if (v) document.querySelectorAll('[data-dl-version]').forEach(n => { n.textContent = v; });
+  })
+  .catch(() => {});
+</script>
+</Base>

@@ -1,0 +1,7 @@
+---
+import { fuente } from "../data/capturas";
+interface Props { nombre: string; alt: string; sizes: string; class?: string; carga?: "lazy" | "eager"; prioridad?: "high" | "auto" }
+const { nombre, alt, sizes, class: clase, carga = "lazy", prioridad } = Astro.props;
+const f = fuente(nombre);
+---
+<img class={clase} src={f.src} srcset={f.srcSet} sizes={sizes} width={f.width} height={f.height} alt={alt} loading={carga} decoding="async" fetchpriority={prioridad} />

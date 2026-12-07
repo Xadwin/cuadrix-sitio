@@ -1,0 +1,154 @@
+---
+import Base from "../layouts/Base.astro";
+import Flecha from "../components/Flecha.astro";
+import Captura from "../components/Captura.astro";
+import HeroCaptura from "../components/HeroCaptura.tsx";
+import Recorrido from "../components/Recorrido.tsx";
+import "../styles/inicio.css";
+---
+<Base
+  inicio
+  titulo="Cuadrix: programa de escritorio para despachos contables en Colombia"
+  descripcion="Pida los documentos del mes a sus clientes, vea lo que falta por cliente y reciba los vencimientos DIAN por el último dígito del NIT. Gratis 30 días."
+  ogTitulo="Cuadrix: documentos y vencimientos para contadores"
+  ogDescripcion="Programa para Windows que pide los documentos del mes a sus clientes y lleva el calendario DIAN por NIT."
+>
+  <Fragment slot="head">
+    <script is:inline>document.documentElement.classList.add('cx-anim');setTimeout(()=>document.documentElement.classList.add('cx-anim-ok'),2500)</script>
+    <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+    <link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
+  </Fragment>
+  <Fragment slot="comentario"><Fragment set:html={`<!-- type: software (site-kind software): programa de escritorio para Windows que vende Cuadrix a despachos contables
+     stack: Astro (salida estática) + islas de React con Motion (la entrada del hero y el recorrido por pantallas)
+     deal: hero split, nav nav-mega, close close-word, footer footer-statement, rhythm space, buttons arrow,
+           mark: el logo del cliente, palette: colores del logo (brand: #f7faf8 / #10231a / #0f7a4f),
+           type geist, radius soft, ground sage, effect grain-gradient en el marco del hero
+     moments: word-highlight en la frase de #para-que, iris-opens en #datos
+     capturas: pantallas reales de Cuadrix 0.1.3 (capturas-app/), con clientes de ejemplo -->`} /></Fragment>
+
+  <main id="contenido">
+    <!-- HERO: split. La pantalla de Inicio real de Cuadrix sobre el efecto grain-gradient -->
+    <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+      <div class="wrap"><div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Versión 0.1.3, gratis 30 días en el piloto</p>
+          <h1 id="hero-h">Documentos y vencimientos para contadores</h1>
+          <p class="hero__lead">Cuadrix pide a sus clientes los documentos del mes, marca lo que falta y le avisa cada vencimiento DIAN según el último dígito del NIT.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="descargar.html">Descargar Cuadrix<Flecha /></a></div>
+        </div>
+        <div class="hero__media frame span-6 start-7 cx-hero-frame" data-fx="grain-gradient" data-fx-seed="7">
+          <HeroCaptura client:load />
+        </div>
+      </div></div>
+    </section>
+
+    <!-- RECORRIDO: las pantallas reales, una pestaña por tarea (isla de React con Motion) -->
+    <section class="section" id="recorrido" aria-labelledby="recorrido-h">
+      <div class="wrap">
+        <div class="grid">
+          <h2 class="span-5" id="recorrido-h">Cuadrix por dentro, pantalla por pantalla</h2>
+          <p class="span-6 start-7 t-lead">Pantallas reales de la versión 0.1.3. Los clientes son de ejemplo, porque los datos de cada despacho no salen de su equipo.</p>
+        </div>
+        <Recorrido client:load />
+      </div>
+    </section>
+
+    <!-- STATEMENT: word-highlight -->
+    <section class="section statement" id="para-que" data-moment="word-highlight" aria-label="Para qué sirve Cuadrix">
+      <div class="wrap">
+        <p class="t-label">Para qué sirve</p>
+        <p class="mo-wh__text">Cuadrix no lleva la contabilidad ni decide por usted. Pide los documentos, guarda lo que llega y le recuerda cada fecha, para que el cierre del mes empiece con <strong>todo en la carpeta</strong>.</p>
+      </div>
+    </section>
+
+    <!-- SPLIT: instalar en 3 pasos, con la pantalla real de registro -->
+    <section class="section" id="instalar" style="--hm: 2" aria-labelledby="instalar-h">
+      <div class="wrap">
+        <div class="grid grid--top fill">
+          <div class="span-5 stack-5">
+            <h2 id="instalar-h">Instale Cuadrix en 3 pasos</h2>
+            <p class="t-lead">Sin servidor ni navegador. Cuando sale una versión nueva, el programa se actualiza solo y vuelve a abrirse.</p>
+            <ol class="cx-pasos">
+              <li><span class="step-num">1</span><div><h3>Descargue el instalador</h3><p>Un archivo de 140 MB para Windows 10 u 11 de 64 bits.</p></div></li>
+              <li><span class="step-num">2</span><div><h3>Ábralo aunque Windows avise</h3><p>Aún no tiene firma digital: elija «Más información» y luego «Ejecutar de todas formas».</p></div></li>
+              <li><span class="step-num">3</span><div><h3>Cree la cuenta del despacho</h3><p>Su nombre, el del despacho, correo y contraseña. Ese día empiezan los 30 días.</p></div></li>
+            </ol>
+            <p><a class="link" href="descargar.html#instalacion">Guía de instalación</a></p>
+          </div>
+          <div class="frame frame--lit span-6 start-7 cx-shot-frame">
+            <div class="stage stage--fade-b"><div class="at-corner cx-shot cx-shot--registro">
+              <Captura nombre="registro" sizes="(min-width: 1024px) 560px, 92vw" alt="La pantalla Crear cuenta de Cuadrix: nombre, nombre del despacho, correo, contraseña y la aceptación de los términos y de la Ley 1581" />
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPLIT sobre el fondo oscuro: los datos, con iris-opens -->
+    <section class="section ground-inverse" id="datos" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="datos-h">
+      <div class="wrap">
+        <div class="grid grid--top fill">
+          <div class="span-5 stack-5">
+            <h2 id="datos-h">Los datos quedan en su computador</h2>
+            <p class="t-lead">Cuadrix guarda la base en el equipo del despacho y trabaja sin internet. Sus datos son suyos: puede llevárselos cuando quiera.</p>
+            <ul class="rows">
+              <li><span class="rows__name">Copia de seguridad cada día, se guardan las últimas 14</span></li>
+              <li><span class="rows__name">Actualizar o desinstalar no borra los datos</span></li>
+              <li><span class="rows__name">Descarga de pendientes en CSV y de archivos en ZIP</span></li>
+              <li><span class="rows__name">Copia en la nube opcional, en un espacio privado</span></li>
+            </ul>
+            <p><a class="link" href="privacidad.html">Política de datos</a></p>
+          </div>
+          <div class="frame frame--fill span-6 start-7 cx-shot-frame cx-shot-frame--nube">
+            <div class="stage stage--fade-br"><div class="at-corner cx-shot cx-shot--nube">
+              <Captura nombre="nube" sizes="(min-width: 1024px) 820px, 92vw" alt="La configuración de Cuadrix: copia en la nube y Mis datos, con las descargas en CSV y ZIP y la copia de seguridad diaria" />
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECIO: el piloto, con la pantalla Programa piloto a todo el ancho -->
+    <section class="section" id="precio" aria-labelledby="precio-h">
+      <div class="wrap">
+        <div class="grid grid--top">
+          <div class="span-5 stack-4">
+            <h2 id="precio-h">Precio del piloto: 0 pesos por 30 días</h2>
+            <p><a class="link" href="terminos.html">Términos del piloto</a></p>
+          </div>
+          <div class="span-6 start-7 stack-4">
+            <p class="t-lead">Sin registrar tarjetas. Antes de cobrar le avisamos el precio, y quienes participen en el piloto conservan un descuento de por vida.</p>
+            <ul class="rows rows--2">
+              <li><span class="rows__name">Todas las funciones del programa</span></li>
+              <li><span class="rows__name">Al terminar, no se bloquea</span></li>
+              <li><span class="rows__name">Sus datos siguen en su equipo</span></li>
+              <li><span class="rows__name">Usted decide si continúa</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="frame frame--lit fill cx-plan-frame">
+          <Captura class="cx-plan-img" nombre="planes" sizes="(max-width: 639px) 700px, 900px" alt="La pantalla Programa piloto de Cuadrix: gratis durante el piloto, sin tarjetas, y descuento de por vida para quienes participaron" />
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="grid grid--top">
+          <div class="span-5 stack-4">
+            <h2 id="faq-h">Preguntas frecuentes</h2>
+            <p class="cx-help"><img loading="lazy" decoding="async" src="assets/icons/whatsapp.svg" width="24" height="24" alt=""><a class="link" href="soporte.html#whatsapp">Soporte por WhatsApp</a></p>
+          </div>
+          <div class="faq span-6 start-7">
+            <div class="faq__item"><h3>¿Funciona en Mac o en el celular?</h3><p>No. Cuadrix es un programa para Windows 10 y 11 de 64 bits. Sus clientes no instalan nada: responden por correo o WhatsApp.</p></div>
+            <div class="faq__item"><h3>¿Necesito internet para trabajar?</h3><p>No para el trabajo diario. Sí para enviar y leer correos, la copia en la nube, la IA y las actualizaciones.</p></div>
+            <div class="faq__item"><h3>¿Las fechas de la DIAN son oficiales?</h3><p>Sí: vienen del Calendario Tributario 2026 (Decreto 2229 de 2023). Las de 2027 se agregan cuando salga el decreto. Verifíquelas siempre en la DIAN.</p></div>
+            <div class="faq__item"><h3>¿Cuadrix me asesora en impuestos?</h3><p>No. Organiza documentos y fechas; las decisiones contables y tributarias son del contador.</p></div>
+            <div class="faq__item"><h3>¿Cómo reporto un problema?</h3><p>En el programa, Ayuda › Reportar un problema arma el mensaje y lo abre en WhatsApp. Nada se envía sin que usted lo vea.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

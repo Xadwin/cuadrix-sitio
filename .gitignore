@@ -1,0 +1,11 @@
+# Se generan con npm install / npm run build
+node_modules/
+dist/
+publicar/
+.astro/
+
+# Solo en este equipo: herramientas de diseño, capturas originales y el sitio HTML anterior
+.taste-skill/
+.claude/
+capturas-app/
+html-anterior/

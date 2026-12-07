@@ -1,0 +1,72 @@
+---
+import Nav from "../components/Nav.astro";
+import PieInicio from "../components/PieInicio.astro";
+import PieDoc from "../components/PieDoc.astro";
+import "../styles/sitio.css";
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  ogTitulo?: string;
+  ogDescripcion?: string;
+  inicio?: boolean;
+}
+const { titulo, descripcion, ogTitulo = titulo, ogDescripcion = descripcion, inicio = false } = Astro.props;
+---
+<!doctype html>
+<html lang="es-CO" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{titulo}</title>
+<meta name="description" content={descripcion}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={ogTitulo}>
+<meta property="og:description" content={ogDescripcion}>
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7faf8">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+{inicio && <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">}
+{inicio && <link rel="stylesheet" href="assets/layout/layout.css">}
+<style is:inline>
+:root {
+  --p-bg: #f7faf8; --p-surface: #edf4ef; --p-ink: #10231a; --p-muted: #5f6d66;
+  --p-accent: #0f7a4f; --p-accent-ink: #f7faf8; --p-action: #0f7a4f; --p-action-ink: #f7faf8;
+  --p-inv-bg: #10231a; --p-inv-surface: #1e3027; --p-inv-ink: #f7faf8; --p-inv-muted: #97a19b;
+  --p-inv-accent: #f7faf8; --p-inv-accent-ink: #10231a; --p-inv-action: #f7faf8; --p-inv-action-ink: #10231a;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+{inicio && <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>}
+{inicio && <script is:inline src="assets/backgrounds/backgrounds.js"></script>}
+{inicio && <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>}
+{inicio && <link rel="modulepreload" href="assets/moments/moments.js">}
+{inicio && <link rel="modulepreload" href="assets/moments/lib.js">}
+<slot name="head" />
+</head>
+<body class={inicio ? undefined : "doc"}>
+<slot name="comentario" />
+<Nav inicio={inicio} />
+<slot />
+{inicio ? <PieInicio /> : <PieDoc />}
+<script is:inline type="module" src="assets/system.js"></script>
+<script is:inline type="module" src="assets/motion/motion.js"></script>
+{inicio && <script is:inline type="module" src="assets/layout/layout.js"></script>}
+<slot name="scripts" />
+</body>
+</html>

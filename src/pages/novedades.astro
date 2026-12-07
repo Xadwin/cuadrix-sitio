@@ -1,0 +1,78 @@
+---
+import Base from "../layouts/Base.astro";
+import Captura from "../components/Captura.astro";
+---
+<Base
+  titulo="Novedades de Cuadrix: lo nuevo en cada versión"
+  descripcion="Lo nuevo en cada versión de Cuadrix, el programa para despachos contables. La versión 0.1.3 trae el correo de entrada."
+>
+<main id="contenido">
+  <section class="doc-hero">
+    <div class="wrap">
+      <div class="doc-grid doc-grid--hero">
+        <div>
+          <p class="t-label">Novedades</p>
+          <h1>Lo nuevo en cada versión de Cuadrix</h1>
+          <p class="t-lead">Cuadrix se actualiza solo. Aquí está lo que cambió en cada versión, de la más reciente a la primera.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="descargar.html">Descargar Cuadrix<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+  <section class="doc-body">
+    <div class="wrap">
+      <div class="doc-grid">
+        <nav class="doc-toc" aria-label="En esta página">
+          <p class="t-label">En esta página</p>
+          <a href="#v0-1-3">Versión 0.1.3</a>
+          <a href="#v0-1-2">Versión 0.1.2</a>
+          <a href="#v0-1-1">Versión 0.1.1</a>
+          <a href="#v0-1-0">Versión 0.1.0</a>
+        </nav>
+        <div class="prose">
+          <article class="release" id="v0-1-3">
+            <h2>Versión 0.1.3</h2>
+            <p class="doc-meta"><time datetime="2026-12-06">6 de diciembre de 2026</time></p>
+            <ul>
+              <li><strong>Correo de entrada.</strong> Cuadrix revisa la bandeja del despacho cada 5 minutos, en solo lectura, y guarda los adjuntos de las respuestas de los clientes en la solicitud que corresponde.</li>
+              <li>Se activa en Configuración y funciona con Gmail, Outlook u otro correo con IMAP.</li>
+            </ul>
+            <div class="doc-shot"><Captura nombre="correos" sizes="(min-width: 1024px) 760px, 92vw" alt="Los últimos correos de los clientes en Cuadrix 0.1.3, cada uno con sus archivos guardados en la solicitud" /></div>
+          </article>
+          <article class="release" id="v0-1-2">
+            <h2>Versión 0.1.2</h2>
+            <p class="doc-meta"><time datetime="2026-12-06">6 de diciembre de 2026</time></p>
+            <ul>
+              <li><strong>Instalación y actualización visibles.</strong> Una ventana «Instalando Cuadrix» muestra el avance; al terminar se cierra sola y Cuadrix se abre.</li>
+              <li><strong>Cuentas en la nube.</strong> La copia en la nube se activa creando la cuenta desde el programa, sin correo de confirmación.</li>
+              <li><strong>Correo de salida guiado</strong> para Gmail, Outlook y otros proveedores, con la contraseña de aplicación paso a paso.</li>
+              <li>El programa trae unos 1.300 archivos menos, así que instala y actualiza más rápido.</li>
+              <li>Política de datos y términos de uso en su versión final.</li>
+            </ul>
+          </article>
+          <article class="release" id="v0-1-1">
+            <h2>Versión 0.1.1</h2>
+            <p class="doc-meta"><time datetime="2026-12-06">6 de diciembre de 2026</time></p>
+            <ul>
+              <li>Configuración más simple: el programa ya no muestra ajustes técnicos de la inteligencia artificial que el contador no necesita.</li>
+            </ul>
+          </article>
+          <article class="release" id="v0-1-0">
+            <h2>Versión 0.1.0</h2>
+            <p class="doc-meta"><time datetime="2026-12-05">5 de diciembre de 2026</time></p>
+            <ul>
+              <li>Primera versión publicada del programa piloto.</li>
+              <li>Solicitudes de documentos por cliente, con plantillas como «Cierre mensual».</li>
+              <li>Automatizaciones: recordatorios preparados, avisos de vencimiento y resumen diario.</li>
+              <li>Calendario DIAN por último dígito del NIT, con las fechas oficiales de diciembre de 2026 y enero de 2027.</li>
+              <li>Lectura de facturas electrónicas desde el XML, y desde foto o PDF con inteligencia artificial.</li>
+              <li>Copia de seguridad diaria en el equipo y actualizaciones automáticas.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>

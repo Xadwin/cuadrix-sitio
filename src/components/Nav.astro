@@ -1,0 +1,54 @@
+---
+import { fuente } from "../data/capturas";
+interface Props { inicio?: boolean }
+const { inicio = false } = Astro.props;
+const a = (h: string) => (inicio ? h : `index.html${h}`);
+const correos = fuente("correos");
+---
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="nav__logo" href={inicio ? "#contenido" : "index.html"}><img src="img/logo.svg" alt={inicio ? "Cuadrix" : "Cuadrix, inicio"} width="132" height="32"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href={a("#recorrido")}>Programa <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Documentos</p>
+              <a href={a("#pantalla-nueva")}>Nueva solicitud<span>Plantillas por tipo de cierre</span></a>
+              <a href={a("#pantalla-solicitud")}>Lo que falta<span>Recibido y pendiente por cliente</span></a>
+              <a href={a("#pantalla-correo")}>Correo de entrada<span>Guarda los adjuntos solo</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Impuestos</p>
+              <a href={a("#pantalla-calendario")}>Calendario DIAN<span>Por último dígito del NIT</span></a>
+              <a href={a("#pantalla-factura")}>Facturas electrónicas<span>XML, foto o PDF</span></a>
+              <a href={a("#datos")}>Respaldos<span>Copia diaria en su equipo</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="novedades.html">
+              <div class="panel">
+                <div class="stage stage--fade-br"><div class="at-corner" style="--ax:20px;--ay:20px">
+                  <img class="cx-menu-shot" src={correos.src} srcset={correos.srcSet} sizes="420px" width={correos.width} height={correos.height} alt="Los últimos correos de los clientes en Cuadrix, con los adjuntos guardados" loading="lazy" decoding="async">
+                </div></div>
+              </div>
+              <span class="t-card">Nuevo en la 0.1.3</span>
+              <span class="t-small muted">Correo de entrada</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href={a("#instalar")}>Instalar</a></div>
+      <div class="nav__item"><a class="nav__link" href={a("#precio")}>Precio</a></div>
+      <div class="nav__item"><a class="nav__link" href={a("#faq")}>Preguntas</a></div>
+      <div class="nav__item"><a class="nav__link" href="novedades.html">Novedades</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="soporte.html">Soporte</a>
+      <a class="btn btn--primary" href="descargar.html">Descargar Cuadrix</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,92 @@
+/* Portada: solo lo que va dentro de los visuales (las capturas reales de Cuadrix) y el recorrido. */
+
+/* ---------- las ventanas de Cuadrix (capturas a 2x) */
+.cx-ventana, .cx-shot > img, .cx-plan-img {
+  border-radius: 12px; overflow: hidden; background: #fff;
+  border: 1px solid rgb(16 35 26 / 0.08);
+  box-shadow: 0 1px 2px rgb(16 35 26 / 0.06), 0 28px 64px -28px rgb(16 35 26 / 0.45);
+}
+.cx-ventana img, .cx-shot > img, .cx-plan-img { display: block; width: 100%; height: auto; }
+
+/* ---------- hero: la pantalla de Inicio, cortada por el marco como una ventana, y los correos encima */
+.hero .cx-hero-frame { padding: 0; }
+.hero .cx-hero-frame > astro-island { position: absolute; inset: 0; z-index: 1; display: block; max-width: none; }
+.cx-hero-shot { position: absolute; inset: 0; }
+.cx-ventana { position: absolute; }
+.cx-ventana--main { left: 40px; top: 48px; width: 900px; }
+.cx-ventana--float { left: 24px; bottom: 28px; width: 440px; z-index: 2; }
+.cx-mark {
+  position: absolute; left: 19.4%; top: 45.1%; width: 71.9%; height: 8.7%;
+  border: 2px solid var(--p-accent); border-radius: 6px; pointer-events: none;
+  box-shadow: 0 0 0 5px rgb(15 122 79 / 0.14);
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .cx-ventana--main { width: 760px; } .cx-ventana--float { width: 380px; } }
+@media (max-width: 1023px) { .cx-ventana--main { left: 24px; top: 32px; width: 820px; } .cx-ventana--float { left: auto; right: 24px; width: 400px; } }
+@media (max-width: 639px) { .cx-ventana--main { left: 16px; top: 20px; width: 620px; } .cx-ventana--float { display: none; } }
+
+/* el hero se oculta solo si corre el script de la cabecera, y vuelve a verse a los 2,5 s pase lo que pase */
+@media (prefers-reduced-motion: no-preference) {
+  html.cx-anim:not(.cx-anim-ok) .cx-hero-shot :is(.cx-ventana, .cx-mark) { opacity: 0; }
+}
+
+/* ---------- recorrido: las pestañas en fila (span-6), el texto en la línea del split (start-7) y la
+   pantalla de borde a borde del contenedor, recortada desde arriba para caber en una pantalla */
+.cx-tour { margin-top: var(--s-6); display: grid; row-gap: var(--s-5); }
+.cx-tour__bar { align-items: start; row-gap: var(--s-4); }
+.cx-tour__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.cx-tab {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px;
+  border: 0; border-radius: 999px; background: none; box-shadow: inset 0 0 0 1px var(--line);
+  font: inherit; color: var(--ink); cursor: pointer; overflow: hidden; transition: box-shadow 0.2s ease;
+}
+.cx-tab:hover { box-shadow: inset 0 0 0 1px var(--line-strong, var(--ink)); }
+.cx-tab:active { scale: 0.97; }
+.cx-tab__pill { position: absolute; inset: 0; border-radius: inherit; background: var(--p-ink); }
+.cx-tab__name { position: relative; z-index: 1; font-size: 15px; font-weight: 500; line-height: 1.2; transition: color 0.2s ease; }
+.cx-tab.is-on .cx-tab__name { color: var(--p-bg); }
+.cx-tab:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+.cx-tour__text p { margin: 0; max-width: 56ch; font-size: 17px; line-height: 1.55; color: var(--ink); }
+.cx-tour__frame {
+  position: relative; height: clamp(300px, calc(100svh - 470px), 640px); overflow: hidden; border-radius: 14px; background: #fff;
+  border: 1px solid rgb(16 35 26 / 0.08);
+  box-shadow: 0 1px 2px rgb(16 35 26 / 0.06), 0 32px 72px -32px rgb(16 35 26 / 0.45);
+}
+.cx-tour__img { position: absolute; inset: 0 auto auto 0; width: 100%; height: auto; transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: left top; }
+.cx-tour__frame:hover .cx-tour__img { scale: 1.02; }
+@media (max-width: 1023px) {
+  .cx-tour__bar > * { grid-column: 1 / -1; }
+  .cx-tour__frame { height: auto; aspect-ratio: 2000 / 1251; }
+}
+
+/* ---------- instalar: los pasos y la pantalla real de Crear cuenta */
+.cx-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.cx-pasos > li { display: grid; gap: var(--s-2); justify-items: start; }
+.cx-pasos h3 { margin: 0 0 4px; font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
+.cx-pasos p { margin: 0; color: var(--ink); }
+.cx-shot-frame { min-height: 460px; }
+.cx-shot { --ax: 40px; --ay: 40px; }
+.cx-shot--registro { width: 560px; }
+.cx-shot--nube { width: 820px; }
+.cx-shot > img { transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cx-shot-frame:hover .cx-shot > img { scale: 1.02; }
+@media (min-width: 1024px) { .cx-shot-frame--nube.frame--fill { height: auto; min-height: 440px; align-self: start; } }
+.cx-shot-frame--nube { background: color-mix(in oklab, var(--p-inv-ink) 6%, var(--p-inv-bg)); border-color: color-mix(in oklab, var(--p-inv-ink) 12%, transparent); }
+@media (max-width: 639px) { .cx-shot-frame { min-height: 360px; } .cx-shot--registro, .cx-shot--nube { width: auto; } }
+
+/* ---------- precio: la pantalla Programa piloto a todo el ancho */
+.cx-plan-frame { --ratio: 0px; margin-top: var(--s-6); padding: clamp(16px, 3vw, 48px); }
+.cx-plan-frame > .cx-plan-img { width: 100%; max-width: 900px; }
+.cx-plan-img { transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cx-plan-frame:hover .cx-plan-img { scale: 1.015; }
+.rows--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+@media (max-width: 639px) {
+  .rows--2 { grid-template-columns: minmax(0, 1fr); }
+  /* en el celular la pantalla Programa piloto se ve a su tamaño, cortada por el borde derecho del marco */
+  #precio .rows--2 { display: none; }
+  .cx-plan-frame { min-height: 280px; padding: 0; justify-content: flex-start; align-items: flex-start; }
+  .cx-plan-frame > .cx-plan-img { position: absolute; left: 16px; top: 16px; width: 700px; max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-tour__img, .cx-shot > img, .cx-plan-img { transition: none; }
+}

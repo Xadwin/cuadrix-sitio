@@ -1,0 +1,81 @@
+---
+import Base from "../layouts/Base.astro";
+import Captura from "../components/Captura.astro";
+---
+<Base
+  titulo="Soporte de Cuadrix por WhatsApp"
+  descripcion="Escriba al soporte de Cuadrix por WhatsApp, reporte un problema desde el programa y configure Cuadrix con la guía de primeros pasos."
+>
+<main id="contenido">
+  <section class="doc-hero">
+    <div class="wrap">
+      <div class="doc-grid doc-grid--hero">
+        <div>
+          <p class="t-label">Ayuda</p>
+          <h1>Soporte de Cuadrix</h1>
+          <p class="t-lead">Escríbanos por WhatsApp con lo que pasó. Si es un error del programa, el reporte que arma Cuadrix nos ayuda a encontrarlo más rápido.</p>
+          
+        </div>
+        <div class="dl-card" id="whatsapp">
+          <div class="dl-card__file"><img src="assets/icons/whatsapp.svg" alt="" width="40" height="40"><div><b>WhatsApp de soporte</b><span>+57 315 895 7455</span></div></div>
+          <a class="btn btn--primary btn--lg" href="https://wa.me/573158957455?text=Hola%2C%20necesito%20ayuda%20con%20Cuadrix.">Escribir por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <p class="t-small">Es el mismo número al que llegan los reportes desde el programa. No pedimos contraseñas por este medio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="doc-body">
+    <div class="wrap">
+      <div class="doc-grid">
+        <nav class="doc-toc" aria-label="En esta página">
+          <p class="t-label">En esta página</p>
+          <a href="#reportar">Reportar un problema</a>
+          <a href="#primeros-pasos">Primeros pasos</a>
+          <a href="#correo">Correo de salida</a>
+          <a href="#problemas">Problemas comunes</a>
+        </nav>
+        <div class="prose">
+          <h2 id="reportar">Reportar un problema desde Cuadrix</h2>
+          <ol class="steps-list">
+            <li><div><h3>Abra «Ayuda › Reportar un problema»</h3><p>Cuente en pocas palabras qué estaba haciendo y qué pasó.</p></div></li>
+            <li><div><h3>Revise el texto</h3><p>Cuadrix agrega las últimas líneas del registro técnico y oculta los NIT, correos, teléfonos y rutas de su equipo.</p></div></li>
+            <li><div><h3>Ábralo en WhatsApp o cópielo</h3><p>Nada se envía solo: usted decide si lo manda.</p></div></li>
+          </ol>
+
+          <h2 id="primeros-pasos">Primeros pasos</h2>
+          <ol class="steps-list">
+            <li><div><h3>Instale y cree la cuenta del despacho</h3><p>Si aún no lo ha hecho, siga la <a href="descargar.html#instalacion">guía de instalación</a>.</p></div></li>
+            <li><div><h3>Configure el correo de salida</h3><p>En Configuración › Correo de salida. Así las solicitudes y los recordatorios salen desde el correo del despacho. Vea los detalles abajo.</p></div></li>
+            <li><div><h3>Agregue sus clientes</h3><p>Nombre o razón social, NIT, correo y WhatsApp. Al crear cada cliente, Cuadrix genera sus vencimientos DIAN según el último dígito del NIT.</p></div></li>
+            <li><div><h3>Cree la primera solicitud</h3><p>Elija el cliente y una plantilla, por ejemplo «Cierre mensual». Cuadrix arma el mensaje con la lista de documentos.</p></div></li>
+            <li><div><h3>Registre lo que llega</h3><p>Los clientes responden el mismo correo o WhatsApp. Lo que llegue por otro medio se registra con «Subir un archivo que le llegó por otro medio».</p></div></li>
+            <li><div><h3>Opcional: active el correo de entrada</h3><p>En Configuración. Cuadrix revisa la bandeja cada 5 minutos, en solo lectura, y guarda los adjuntos de las respuestas en la solicitud que corresponde.</p></div></li>
+          </ol>
+          <div class="doc-shot"><Captura nombre="ayuda" sizes="(min-width: 1024px) 760px, 92vw" alt="La pantalla Ayuda de Cuadrix: los primeros pasos, el asistente con preguntas frecuentes y el enlace Reportar un problema" /></div>
+
+          <h2 id="correo">Correo de salida con Gmail u Outlook</h2>
+          <p>Gmail y Outlook no aceptan la contraseña normal en programas como Cuadrix. Necesita una <strong>contraseña de aplicación</strong>:</p>
+          <ol>
+            <li>Active la verificación en dos pasos en su cuenta de correo.</li>
+            <li>Cree una contraseña de aplicación. En Gmail es una clave de 16 letras.</li>
+            <li>En Cuadrix, escríbala en «Contraseña de aplicación» y pulse «Probar y guardar».</li>
+          </ol>
+          <p>Con otro proveedor, Cuadrix le pide el servidor SMTP, que su proveedor de correo le puede dar.</p>
+
+          <h2 id="problemas">Problemas comunes</h2>
+          <h3>Windows dice «Windows protegió su PC»</h3>
+          <p>Elija «Más información» y luego «Ejecutar de todas formas». Aparece porque el instalador aún no tiene firma digital; <a href="descargar.html#aviso">aquí lo explicamos</a>.</p>
+          <h3>Instalé Cuadrix y no abre</h3>
+          <p>Espere a que termine la ventana «Instalando Cuadrix»: al final el programa se abre solo. Si después de eso no abre, repórtelo por WhatsApp.</p>
+          <h3>Cuadrix dice «Actualizando» al abrir</h3>
+          <p>Es normal: está instalando una versión nueva y se abre solo al terminar. Sus datos no se tocan.</p>
+          <h3>El correo no sale</h3>
+          <p>Revise que usó la contraseña de aplicación y no la normal, y pulse otra vez «Probar y guardar». El mensaje de error de esa prueba nos sirve si nos escribe.</p>
+          <h3>¿Dónde están mis datos?</h3>
+          <p>En <code>%APPDATA%\Cuadrix\datos</code>, con una copia de seguridad diaria. Desinstalar o actualizar no los borra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>
