@@ -1,4 +1,4 @@
-// Capturas reales de Cuadrix 0.1.4 (scripts/capturas.mjs las recorta desde capturas-app/).
+// Capturas reales de Cuadrix 0.1.5 (scripts/capturas.mjs las recorta desde capturas-app/).
 // Los clientes que aparecen son de ejemplo: los datos reales de los despachos no se publican.
 export type Captura = { anchos: number[]; w: number; h: number };
 

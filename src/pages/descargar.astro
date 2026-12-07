@@ -10,14 +10,14 @@ import Base from "../layouts/Base.astro";
     <div class="wrap">
       <div class="doc-grid doc-grid--hero">
         <div>
-          <p class="t-label">Versión <span data-dl-version>0.1.4</span></p>
+          <p class="t-label">Versión <span data-dl-version>0.1.5</span></p>
           <h1>Descargue Cuadrix para Windows</h1>
           <p class="t-lead">Un instalador para Windows 10 y 11 de 64 bits. Durante el piloto, Cuadrix se usa gratis 30 días y después no se bloquea.</p>
           
         </div>
         <div class="dl-card" id="descarga">
-          <div class="dl-card__file"><img src="assets/icons/windows.svg" alt="" width="40" height="40"><div><b data-dl-name>Cuadrix-Instalador-0.1.4.exe</b><span><span data-dl-size>140 MB</span> · Windows 10 y 11, 64 bits</span></div></div>
-          <a class="btn btn--primary btn--lg" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest/download/Cuadrix-Instalador-0.1.4.exe" data-dl-link>Descargar Cuadrix<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <div class="dl-card__file"><img src="assets/icons/windows.svg" alt="" width="40" height="40"><div><b data-dl-name>Cuadrix-Instalador-0.1.5.exe</b><span><span data-dl-size>140 MB</span> · Windows 10 y 11, 64 bits</span></div></div>
+          <a class="btn btn--primary btn--lg" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest/download/Cuadrix-Instalador-0.1.5.exe" data-dl-link>Descargar Cuadrix<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <p class="t-small">Se descarga desde GitHub, donde se publican las versiones de Cuadrix. ¿No empezó? <a class="link" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest">Abrir la página de la versión</a></p>
         </div>
       </div>
@@ -80,7 +80,7 @@ import Base from "../layouts/Base.astro";
   </section>
 </main>
 <script is:inline slot="scripts">
-// busca el instalador más reciente en GitHub; si no responde, quedan el enlace y los datos de la 0.1.4
+// busca el instalador más reciente en GitHub; si no responde, quedan el enlace y los datos de la 0.1.5
 fetch('https://api.github.com/repos/Xadwin/cuadrix-actualizaciones/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(rel => {
