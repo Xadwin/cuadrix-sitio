@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { fuente } from "../data/capturas";
 
-// Recorrido por las pantallas reales de Cuadrix 0.1.6. Cambia solo cuando el contador elige una
+// Recorrido por las pantallas reales de Cuadrix 0.1.9. Cambia solo cuando el contador elige una
 // pestaña (clic, flechas del teclado o un enlace #pantalla-…); nunca avanza solo.
 type Pantalla = { id: string; img: string; pestana: string; texto: string; alt: string };
 
@@ -44,10 +44,10 @@ const pantallas: Pantalla[] = [
   },
   {
     id: "factura",
-    img: "factura",
+    img: "factura-pdf",
     pestana: "Facturas",
-    texto: "El XML de la factura electrónica se lee en su equipo, sin límite. Las fotos y los PDF pasan por la IA, hasta 20 al día.",
-    alt: "Una factura electrónica leída por Cuadrix desde el XML: emisor, receptor, productos, impuestos y total",
+    texto: "Suba el PDF, el ZIP del correo, una foto o el XML de la factura electrónica: Cuadrix la lee en su equipo, sin internet y sin costo, desde el código QR de la DIAN. El XML trae además los productos.",
+    alt: "Una factura electrónica en PDF leída por Cuadrix desde el código QR de la DIAN: emisor, receptor, NIT, CUFE, impuestos y total",
   },
 ];
 

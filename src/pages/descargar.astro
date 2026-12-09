@@ -3,21 +3,21 @@ import Base from "../layouts/Base.astro";
 ---
 <Base
   titulo="Descargar Cuadrix para Windows 10 y 11"
-  descripcion="Instalador de Cuadrix para Windows 10 y 11 de 64 bits, 140 MB. Requisitos, instalación paso a paso, actualizaciones y dónde quedan sus datos."
+  descripcion="Instalador de Cuadrix para Windows 10 y 11 de 64 bits, 168 MB. Requisitos, instalación paso a paso, actualizaciones y dónde quedan sus datos."
 >
 <main id="contenido">
   <section class="doc-hero">
     <div class="wrap">
       <div class="doc-grid doc-grid--hero">
         <div>
-          <p class="t-label">Versión <span data-dl-version>0.1.8</span></p>
+          <p class="t-label">Versión <span data-dl-version>0.1.9</span></p>
           <h1>Descargue Cuadrix para Windows</h1>
           <p class="t-lead">Un instalador para Windows 10 y 11 de 64 bits. Durante el piloto, Cuadrix se usa gratis 30 días y después no se bloquea.</p>
           
         </div>
         <div class="dl-card" id="descarga">
-          <div class="dl-card__file"><img src="assets/icons/windows.svg" alt="" width="40" height="40"><div><b data-dl-name>Cuadrix-Instalador-0.1.8.exe</b><span><span data-dl-size>140 MB</span> · Windows 10 y 11, 64 bits</span></div></div>
-          <a class="btn btn--primary btn--lg" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest/download/Cuadrix-Instalador-0.1.8.exe" data-dl-link>Descargar Cuadrix<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <div class="dl-card__file"><img src="assets/icons/windows.svg" alt="" width="40" height="40"><div><b data-dl-name>Cuadrix-Instalador-0.1.9.exe</b><span><span data-dl-size>168 MB</span> · Windows 10 y 11, 64 bits</span></div></div>
+          <a class="btn btn--primary btn--lg" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest/download/Cuadrix-Instalador-0.1.9.exe" data-dl-link>Descargar Cuadrix<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <p class="t-small">Se descarga desde GitHub, donde se publican las versiones de Cuadrix. ¿No empezó? <a class="link" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest">Abrir la página de la versión</a></p>
         </div>
       </div>
@@ -39,7 +39,7 @@ import Base from "../layouts/Base.astro";
           <h2 id="requisitos">Requisitos</h2>
           <dl class="spec">
             <div><dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits</dd></div>
-            <div><dt>Instalador</dt><dd>140 MB</dd></div>
+            <div><dt>Instalador</dt><dd>168 MB</dd></div>
             <div><dt>Internet</dt><dd>Para correos, copia en la nube, IA y actualizaciones</dd></div>
             <div><dt>Correo para enviar</dt><dd>Gmail, Outlook u otro con SMTP</dd></div>
             <div><dt>Mac, Linux y celular</dt><dd>No disponible</dd></div>
@@ -88,7 +88,7 @@ import Base from "../layouts/Base.astro";
   </section>
 </main>
 <script is:inline slot="scripts">
-// busca el instalador más reciente en GitHub; si no responde, quedan el enlace y los datos de la 0.1.8
+// busca el instalador más reciente en GitHub; si no responde, quedan el enlace y los datos de la 0.1.9
 fetch('https://api.github.com/repos/Xadwin/cuadrix-actualizaciones/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(rel => {

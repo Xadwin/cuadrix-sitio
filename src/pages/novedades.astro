@@ -4,7 +4,7 @@ import Captura from "../components/Captura.astro";
 ---
 <Base
   titulo="Novedades de Cuadrix: lo nuevo en cada versión"
-  descripcion="Lo nuevo en cada versión de Cuadrix, el programa para despachos contables. La 0.1.8 hace más rápida la conexión con la nube; la 0.1.7 conecta la IA incluida; la 0.1.6 reconoce más documentos por el nombre del archivo y permite pedir la IA por WhatsApp."
+  descripcion="Lo nuevo en cada versión de Cuadrix, el programa para despachos contables. La 0.1.9 lee facturas en PDF, ZIP o foto sin IA y sin costo; la 0.1.8 hace más rápida la conexión con la nube; la 0.1.7 conecta la IA incluida; la 0.1.6 reconoce más documentos por el nombre del archivo y permite pedir la IA por WhatsApp."
 >
 <main id="contenido">
   <section class="doc-hero">
@@ -25,6 +25,7 @@ import Captura from "../components/Captura.astro";
       <div class="doc-grid">
         <nav class="doc-toc" aria-label="En esta página">
           <p class="t-label">En esta página</p>
+          <a href="#v0-1-9">Versión 0.1.9</a>
           <a href="#v0-1-8">Versión 0.1.8</a>
           <a href="#v0-1-7">Versión 0.1.7</a>
           <a href="#v0-1-6">Versión 0.1.6</a>
@@ -36,6 +37,18 @@ import Captura from "../components/Captura.astro";
           <a href="#v0-1-0">Versión 0.1.0</a>
         </nav>
         <div class="prose">
+          <article class="release" id="v0-1-9">
+            <h2>Versión 0.1.9</h2>
+            <p class="doc-meta"><time datetime="2026-12-09">9 de diciembre de 2026</time></p>
+            <ul>
+              <li><strong>Facturas en PDF, ZIP o foto, sin IA y sin costo.</strong> En Leer facturas suba el PDF de la factura electrónica, el ZIP que llega en el correo o una foto: Cuadrix lee en su equipo, sin internet, el código QR de la DIAN y saca el número, la fecha, el emisor, el comprador, los NIT, el IVA, el total y el CUFE. Si el ZIP o el PDF traen el XML, lo usa y muestra también los productos.</li>
+              <li>Si el PDF no tiene QR, Cuadrix busca los datos en su texto y le pide revisarlos.</li>
+              <li><strong>Configuración inicial.</strong> Una lista de pasos, con barra de avance en Inicio, para dejar Cuadrix listo.</li>
+              <li><strong>¿Olvidó su contraseña?</strong> Ahora se puede restablecer desde la pantalla de entrada.</li>
+              <li>Durante el piloto, la IA incluida está en pausa: el asistente responde con la ayuda local, sin internet.</li>
+            </ul>
+            <div class="doc-shot"><Captura nombre="factura-pdf" sizes="(min-width: 1024px) 760px, 92vw" alt="Una factura electrónica en PDF leída por Cuadrix desde el código QR de la DIAN, sin inteligencia artificial" /></div>
+          </article>
           <article class="release" id="v0-1-8">
             <h2>Versión 0.1.8</h2>
             <p class="doc-meta"><time datetime="2026-12-07">7 de diciembre de 2026</time></p>
