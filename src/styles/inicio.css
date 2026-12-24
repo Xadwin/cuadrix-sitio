@@ -16,9 +16,9 @@
 .cx-ventana--main { left: 40px; top: 48px; width: 900px; }
 .cx-ventana--float { left: 24px; bottom: 28px; width: 440px; z-index: 2; }
 .cx-mark {
-  position: absolute; left: 19.4%; top: 45.1%; width: 71.9%; height: 8.7%;
+  position: absolute; left: 18.7%; top: 40%; width: 29.4%; height: 5.4%;
   border: 2px solid var(--p-accent); border-radius: 6px; pointer-events: none;
-  box-shadow: 0 0 0 5px rgb(15 122 79 / 0.14);
+  box-shadow: 0 0 0 3px rgb(15 122 79 / 0.14);
 }
 @media (min-width: 1024px) and (max-width: 1279px) { .cx-ventana--main { width: 760px; } .cx-ventana--float { width: 380px; } }
 @media (max-width: 1023px) { .cx-ventana--main { left: 24px; top: 32px; width: 820px; } .cx-ventana--float { left: auto; right: 24px; width: 400px; } }

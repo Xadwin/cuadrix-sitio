@@ -10,14 +10,14 @@ import Base from "../layouts/Base.astro";
     <div class="wrap">
       <div class="doc-grid doc-grid--hero">
         <div>
-          <p class="t-label">Versión <span data-dl-version>0.1.9</span></p>
+          <p class="t-label">Versión <span data-dl-version>0.1.10</span></p>
           <h1>Descargue Cuadrix para Windows</h1>
           <p class="t-lead">Un instalador para Windows 10 y 11 de 64 bits. Durante el piloto, Cuadrix se usa gratis 30 días y después no se bloquea.</p>
           
         </div>
         <div class="dl-card" id="descarga">
-          <div class="dl-card__file"><img src="assets/icons/windows.svg" alt="" width="40" height="40"><div><b data-dl-name>Cuadrix-Instalador-0.1.9.exe</b><span><span data-dl-size>168 MB</span> · Windows 10 y 11, 64 bits</span></div></div>
-          <a class="btn btn--primary btn--lg" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest/download/Cuadrix-Instalador-0.1.9.exe" data-dl-link>Descargar Cuadrix<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <div class="dl-card__file"><img src="assets/icons/windows.svg" alt="" width="40" height="40"><div><b data-dl-name>Cuadrix-Instalador-0.1.10.exe</b><span><span data-dl-size>168 MB</span> · Windows 10 y 11, 64 bits</span></div></div>
+          <a class="btn btn--primary btn--lg" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest" data-dl-link>Descargar Cuadrix<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <p class="t-small">Se descarga desde GitHub, donde se publican las versiones de Cuadrix. ¿No empezó? <a class="link" href="https://github.com/Xadwin/cuadrix-actualizaciones/releases/latest">Abrir la página de la versión</a></p>
         </div>
       </div>
@@ -51,7 +51,7 @@ import Base from "../layouts/Base.astro";
             <li><div><h3>Descargue el instalador</h3><p>Con el botón de esta página. El archivo queda en la carpeta Descargas.</p></div></li>
             <li><div><h3>Ábralo con doble clic</h3><p>Si Windows muestra «Windows protegió su PC», elija «Más información» y luego «Ejecutar de todas formas». Abajo explicamos por qué aparece.</p></div></li>
             <li><div><h3>Espere la ventana «Instalando Cuadrix»</h3><p>Muestra una barra de avance. Al terminar se cierra sola y Cuadrix se abre.</p></div></li>
-            <li><div><h3>Cree la cuenta del despacho</h3><p>Nombre del despacho, correo y contraseña. Ese día empiezan los 30 días del piloto, y las fechas oficiales de la DIAN de diciembre de 2026 y enero de 2027 ya vienen cargadas.</p></div></li>
+            <li><div><h3>Cree la cuenta del despacho</h3><p>Nombre del despacho, correo y contraseña. Ese día empiezan los 30 días del piloto, y las fechas de la DIAN (retención e IVA de enero de 2027 y exógena de 2026) ya vienen cargadas.</p></div></li>
           </ol>
           <p>Lo siguiente es configurar el correo de salida y agregar sus clientes: la <a href="soporte.html#primeros-pasos">guía de primeros pasos</a> lo explica.</p>
 
@@ -88,7 +88,7 @@ import Base from "../layouts/Base.astro";
   </section>
 </main>
 <script is:inline slot="scripts">
-// busca el instalador más reciente en GitHub; si no responde, quedan el enlace y los datos de la 0.1.9
+// busca el instalador más reciente en GitHub; si no responde, el botón abre la página de la última versión (ese enlace nunca vence)
 fetch('https://api.github.com/repos/Xadwin/cuadrix-actualizaciones/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(rel => {

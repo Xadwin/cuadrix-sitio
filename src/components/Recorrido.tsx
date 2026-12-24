@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { fuente } from "../data/capturas";
 
-// Recorrido por las pantallas reales de Cuadrix 0.1.9. Cambia solo cuando el contador elige una
+// Recorrido por las pantallas reales de Cuadrix 0.1.10. Cambia solo cuando el contador elige una
 // pestaña (clic, flechas del teclado o un enlace #pantalla-…); nunca avanza solo.
 type Pantalla = { id: string; img: string; pestana: string; texto: string; alt: string };
 
@@ -11,7 +11,7 @@ const pantallas: Pantalla[] = [
     id: "nueva",
     img: "nueva",
     pestana: "Pedir documentos",
-    texto: "Elija el cliente y una plantilla: «Cierre mensual», «Documentos para declaración de renta» o «Soportes de IVA bimestral». Antes de enviar ve el mensaje tal como le llegará.",
+    texto: "Elija el cliente y una plantilla: «Cierre mensual», «Declaración de renta», «IVA bimestral» o «Información exógena». Antes de enviar ve el mensaje tal como le llegará.",
     alt: "La pantalla Nueva solicitud de Cuadrix: elegir el cliente, una plantilla de documentos y los documentos habituales",
   },
   {
@@ -39,8 +39,8 @@ const pantallas: Pantalla[] = [
     id: "calendario",
     img: "calendario",
     pestana: "Calendario DIAN",
-    texto: "Las fechas oficiales de diciembre de 2026 y enero de 2027 quedan asignadas a cada cliente por el último dígito de su NIT, con aviso 7 días antes.",
-    alt: "El calendario de Cuadrix: retención en la fuente de noviembre con la fecha de cada cliente según su NIT",
+    texto: "La retención y el IVA de enero de 2027 y la información exógena de 2026 quedan asignados a cada cliente según su NIT, con aviso 7 días antes.",
+    alt: "El calendario de Cuadrix: retención en la fuente e IVA de enero de 2027 con la fecha de cada cliente según su NIT",
   },
   {
     id: "factura",

@@ -3,7 +3,7 @@ import { useAnimate, useReducedMotion } from "motion/react";
 import { fuente } from "../data/capturas";
 
 // La pantalla de Inicio real de Cuadrix entra una vez al cargar; luego llega la lista de correos
-// recibidos y se marca la solicitud vencida (la primera fila de «Requiere atención hoy»).
+// recibidos y se marca lo que falta («Faltan 18 documentos»). Si la pantalla de Inicio cambia, ajustar .cx-mark en inicio.css.
 // Sin JavaScript todo se ve quieto: solo html.cx-anim (que pone el script de la cabecera) lo oculta
 // antes de la entrada, y html.cx-anim-ok lo muestra si este componente no llegara a cargar.
 export default function HeroCaptura() {
@@ -31,7 +31,7 @@ export default function HeroCaptura() {
           sizes="(min-width: 1024px) 900px, 640px"
           width={inicio.width}
           height={inicio.height}
-          alt="La pantalla de Inicio de Cuadrix: faltan 18 documentos de 7 clientes, una solicitud vencida y dos vencimientos DIAN de la semana"
+          alt="La pantalla de Inicio de Cuadrix: faltan 18 documentos de 7 clientes, una solicitud vencida y un vencimiento DIAN de la semana"
           fetchPriority="high"
           decoding="async"
         />
