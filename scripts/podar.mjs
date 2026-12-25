@@ -7,7 +7,7 @@ const [SRC = "dist", OUT = "publicar"] = process.argv.slice(2);
 fs.rmSync(OUT, { recursive: true, force: true });
 const extra = ['assets/moments/word-highlight', 'assets/moments/iris-opens', 'assets/effects/grain-gradient', 'capturas'];
 const seen = new Set();
-const queue = fs.readdirSync(SRC).filter(f => f.endsWith('.html') && !f.startsWith('index-')).concat(['share.jpg', 'favicon.svg']);
+const queue = fs.readdirSync(SRC).filter(f => f.endsWith('.html') && !f.startsWith('index-')).concat(['share.jpg', 'share-calendario.jpg', 'favicon.svg', 'robots.txt', 'sitemap.xml']);
 for (const d of extra) for (const f of fs.readdirSync(path.join(SRC, d))) {
   const rel = d + '/' + f;
   if (fs.statSync(path.join(SRC, rel)).isFile() && !/demo|readme/i.test(f)) queue.push(rel);

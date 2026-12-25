@@ -4,7 +4,7 @@ import Captura from "../components/Captura.astro";
 ---
 <Base
   titulo="Novedades de Cuadrix: lo nuevo en cada versión"
-  descripcion="Lo nuevo en cada versión de Cuadrix, el programa para despachos contables. La 0.1.10 trae los plazos y la plantilla de la información exógena de 2026; la 0.1.9 lee facturas en PDF, ZIP o foto sin IA y sin costo; la 0.1.8 hace más rápida la conexión con la nube; la 0.1.7 conecta la IA incluida; la 0.1.6 reconoce más documentos por el nombre del archivo y permite pedir la IA por WhatsApp."
+  descripcion="Lo nuevo en cada versión de Cuadrix, el programa para despachos contables. La 0.1.11 trae el calendario tributario de 2027 completo; la 0.1.10, los plazos y la plantilla de la información exógena de 2026; la 0.1.9 lee facturas en PDF, ZIP o foto sin IA y sin costo; la 0.1.8 hace más rápida la conexión con la nube; la 0.1.7 conecta la IA incluida; la 0.1.6 reconoce más documentos por el nombre del archivo y permite pedir la IA por WhatsApp."
 >
 <main id="contenido">
   <section class="doc-hero">
@@ -25,6 +25,7 @@ import Captura from "../components/Captura.astro";
       <div class="doc-grid">
         <nav class="doc-toc" aria-label="En esta página">
           <p class="t-label">En esta página</p>
+          <a href="#v0-1-11">Versión 0.1.11</a>
           <a href="#v0-1-10">Versión 0.1.10</a>
           <a href="#v0-1-9">Versión 0.1.9</a>
           <a href="#v0-1-8">Versión 0.1.8</a>
@@ -38,6 +39,18 @@ import Captura from "../components/Captura.astro";
           <a href="#v0-1-0">Versión 0.1.0</a>
         </nav>
         <div class="prose">
+          <article class="release" id="v0-1-11">
+            <h2>Versión 0.1.11</h2>
+            <p class="doc-meta"><time datetime="2026-12-24">24 de diciembre de 2026</time></p>
+            <ul>
+              <li><strong>Calendario tributario de 2027 completo.</strong> Retención en la fuente de cada mes, IVA bimestral y cuatrimestral, y renta de personas jurídicas, grandes contribuyentes y personas naturales, según el NIT de cada cliente. De febrero en adelante están contadas por días hábiles, como las fija la norma, porque la DIAN aún no publica su calendario.</li>
+              <li><strong>Exógena de los grandes contribuyentes terminados en 1 y 2:</strong> vence el 26 y el 27 de abril. La 0.1.10 mostraba el 23 y el 26, porque no descontaba el día cívico del 16 de abril.</li>
+              <li>Si ya usaba Cuadrix, entre a Calendario y pulse «Agregar las fechas nuevas»: trae las que faltan y corrige esas dos. En las cuentas nuevas ya vienen cargadas.</li>
+              <li>Al eliminar una retención o un IVA puede quitar también los siguientes de ese cliente, por ejemplo si no es agente retenedor.</li>
+              <li>Las cuentas nuevas tienen 2 semanas gratis. Las que ya existían conservan sus 30 días.</li>
+            </ul>
+            <div class="doc-shot"><Captura nombre="calendario" sizes="(min-width: 1024px) 760px, 92vw" alt="El calendario de Cuadrix con la retención y el IVA de cada cliente en 2027, según su NIT" /></div>
+          </article>
           <article class="release" id="v0-1-10">
             <h2>Versión 0.1.10</h2>
             <p class="doc-meta"><time datetime="2026-12-24">24 de diciembre de 2026</time></p>

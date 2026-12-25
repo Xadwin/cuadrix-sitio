@@ -1,0 +1,16 @@
+---
+// Vencimientos por el último dígito del NIT: una fila por mes, una columna por dígito y el día en cada casilla.
+import { DIGITOS } from "../data/calendario2027";
+interface Props { filas: { mes: string; fechas: string[]; que: string }[]; titulo: string }
+const { filas, titulo } = Astro.props;
+---
+<div class="venc-tabla-caja" role="region" aria-label={titulo} tabindex="0">
+  <table class="venc-matriz">
+    <thead><tr><th scope="col">Vence en</th>{DIGITOS.map((d) => <th scope="col"><span class="sr-only">NIT terminado en </span>{d}</th>)}</tr></thead>
+    <tbody>
+      {filas.map((m) => (
+        <tr><th scope="row">{m.mes}<small>{m.que}</small></th>{m.fechas.map((x) => <td><time datetime={x}>{Number(x.slice(8))}</time></td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+</div>

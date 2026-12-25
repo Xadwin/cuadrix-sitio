@@ -3,6 +3,7 @@ import Nav from "../components/Nav.astro";
 import PieInicio from "../components/PieInicio.astro";
 import PieDoc from "../components/PieDoc.astro";
 import "../styles/sitio.css";
+import { SITIO } from "../data/sitio";
 
 interface Props {
   titulo: string;
@@ -10,8 +11,12 @@ interface Props {
   ogTitulo?: string;
   ogDescripcion?: string;
   inicio?: boolean;
+  /** Imagen de 1200x630 en public/, para cuando se comparte el enlace. */
+  imagen?: string;
 }
-const { titulo, descripcion, ogTitulo = titulo, ogDescripcion = descripcion, inicio = false } = Astro.props;
+const { titulo, descripcion, ogTitulo = titulo, ogDescripcion = descripcion, inicio = false, imagen = "share.jpg" } = Astro.props;
+// Cloudflare sirve las páginas sin .html; esa es la dirección que deben guardar los buscadores.
+const url = SITIO + Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1");
 ---
 <!doctype html>
 <html lang="es-CO" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
@@ -23,7 +28,12 @@ const { titulo, descripcion, ogTitulo = titulo, ogDescripcion = descripcion, ini
 <meta property="og:type" content="website">
 <meta property="og:title" content={ogTitulo}>
 <meta property="og:description" content={ogDescripcion}>
-<meta property="og:image" content="share.jpg">
+<link rel="canonical" href={url}>
+<meta property="og:url" content={url}>
+<meta property="og:locale" content="es_CO">
+<meta property="og:image" content={`${SITIO}/${imagen}`}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f7faf8">

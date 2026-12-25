@@ -1,33 +1,21 @@
 ---
 import Base from "../layouts/Base.astro";
+import TablaDigitos from "../components/TablaDigitos.astro";
+import { EXOGENA as exogena, MESES, REGLAS as reglas, RENTA_GRANDES, RENTA_JURIDICAS, RENTA_NATURALES as naturales } from "../data/calendario2027";
+import { SITIO } from "../data/sitio";
 
-// Fechas OFICIALES, copiadas de Cuadrix (src/lib/calendarioOficial.ts), que a su vez salen del
-// «Calendario Tributario 2026» de la DIAN (Decreto 2229 de 2023), tablas por último dígito del NIT.
-// Orden de los dígitos: 1, 2, 3, 4, 5, 6, 7, 8, 9, 0. Cuando la DIAN publique el calendario 2027 se agrega aquí.
-const ENE_2027 = [13, 14, 15, 18, 19, 20, 21, 22, 25, 26].map((d) => `2027-01-${String(d).padStart(2, "0")}`);
-const reglas = [
-  { obligacion: "Retención en la fuente (F. 350)", periodo: "Diciembre 2026", fechas: ENE_2027, aplica: "todos" },
-  { obligacion: "IVA bimestral (F. 300)", periodo: "Noviembre-diciembre 2026", fechas: ENE_2027, aplica: "iva_bimestral" },
-  { obligacion: "IVA cuatrimestral (F. 300)", periodo: "Septiembre-diciembre 2026", fechas: ENE_2027, aplica: "iva_cuatrimestral" },
-];
-// Información exógena del año gravable 2026, también copiada de Cuadrix (REGLAS_EXOGENA). La norma fija días hábiles, no fechas:
-// art. 1.3.9.1.3 de la Resolución DIAN 000227 de 2025. Las fechas están contadas; la DIAN aún no las publica una por una.
-const fechasDe = (mes, dias) => dias.map((d) => `2027-${mes}-${String(d).padStart(2, "0")}`);
-const exogena = {
-  // Grandes contribuyentes, por el último dígito (1 a 0).
-  grandes: [...fechasDe("04", [23, 26]), ...fechasDe("05", [3, 4, 5, 6, 7, 11, 12, 13])],
-  // Personas jurídicas y naturales, por los dos últimos dígitos (01 a 05, 06 a 10… 96 a 00).
-  demas: [...fechasDe("05", [14, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28]), ...fechasDe("06", [1, 2, 3, 4, 8, 9, 10, 11, 14])],
-};
 const rango = (i) => `${String(i * 5 + 1).padStart(2, "0")} a ${String((i * 5 + 5) % 100).padStart(2, "0")}`;
+const par = (i) => `${String(i * 2 + 1).padStart(2, "0")} y ${String((i * 2 + 2) % 100).padStart(2, "0")}`;
+const enlace = `${SITIO.replace("https://", "")}/vencimientos`;
 const largo = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("es-CO", { day: "numeric", month: "long" });
 const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811045678\nAna María Gómez, 43.567.892";
 ---
 <Base
-  titulo="Vencimientos DIAN de sus clientes por NIT | Cuadrix"
-  descripcion="Pegue los NIT de sus clientes y vea en un momento cuándo vence la retención en la fuente y el IVA de cada uno en enero de 2027, y la información exógena de 2026. Gratis, sin registrarse."
-  ogTitulo="¿Cuándo le vence a cada cliente? Pegue los NIT y véalo"
-  ogDescripcion="Retención en la fuente e IVA de enero de 2027 e información exógena de 2026, por los últimos dígitos del NIT. Gratis."
+  titulo="Calendario tributario 2027 por NIT | Cuadrix"
+  descripcion="Retención en la fuente, IVA, renta e información exógena de 2027 según el NIT. Pegue los NIT de sus clientes y vea cuándo le vence a cada uno. Gratis, sin registrarse."
+  ogTitulo="Calendario tributario 2027 por NIT"
+  ogDescripcion="Pegue los NIT de sus clientes y vea cuándo le vence a cada uno: retención, IVA, renta y exógena. Gratis, sin registrarse."
+  imagen="share-calendario.jpg"
 >
 <style is:global>
   .venc-form { display: grid; gap: var(--s-4); }
@@ -37,7 +25,7 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
   .venc-iva { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); font-size: var(--t-small); }
   .venc-iva label { font-weight: 400; display: inline-flex; gap: 8px; align-items: center; }
   .venc-acciones { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-  .venc-tabla-caja { overflow-x: auto; margin-top: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
+  .venc-tabla-caja { position: relative; overflow-x: auto; margin-top: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; }
   .venc-tabla { width: 100%; border-collapse: collapse; font-size: 15px; }
   .venc-tabla th, .venc-tabla td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .venc-tabla th { font-weight: 500; color: var(--muted); font-size: var(--t-small); background: var(--p-surface); }
@@ -60,6 +48,17 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
   .venc-digitos--exo td:nth-child(3), .venc-digitos--exo th:nth-child(3) { border-left: 1px solid var(--line); padding-left: 18px; }
   @media (max-width: 640px) { .venc-digitos--exo { font-size: 14px; } .venc-digitos--exo th, .venc-digitos--exo td { padding: 8px 6px; } .venc-digitos--exo td:nth-child(3), .venc-digitos--exo th:nth-child(3) { padding-left: 10px; } }
   .venc-digitos th { font-weight: 500; color: var(--muted); font-size: var(--t-small); }
+  .venc-periodo { display: grid; gap: 6px; justify-items: start; font-size: var(--t-small); }
+  .venc-periodo select { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; color: var(--ink); max-width: 100%; }
+  .venc-periodo select:focus { outline: 2px solid var(--action); outline-offset: 1px; }
+  .venc-matriz { width: 100%; min-width: 620px; border-collapse: separate; border-spacing: 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .venc-matriz th, .venc-matriz td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: top; }
+  .venc-matriz tr:last-child > * { border-bottom: 0; }
+  .venc-matriz thead th { font-weight: 500; font-size: var(--t-small); color: var(--ink); background: var(--p-surface); }
+  .venc-matriz th:first-child { position: sticky; left: 0; text-align: left; padding-left: 14px; min-width: 150px; max-width: 220px; font-weight: 500; background: #fff; border-right: 1px solid var(--line); }
+  .venc-matriz thead th:first-child { background: var(--p-surface); color: var(--muted); }
+  .venc-matriz small { display: block; font-weight: 400; font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 2px; }
+  @media (max-width: 640px) { .venc-matriz th:first-child { min-width: 128px; max-width: 128px; } }
 </style>
 <main id="contenido">
   <section class="doc-hero">
@@ -67,11 +66,11 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
       <div class="doc-grid doc-grid--hero">
         <div>
           <p class="t-label">Herramienta gratis para contadores</p>
-          <h1>¿Cuándo le vence a cada cliente?</h1>
-          <p class="t-lead">Pegue los NIT de sus clientes y vea, ordenado por fecha, cuándo vence la retención en la fuente y el IVA de cada uno en enero de 2027, y cuándo le toca la información exógena de 2026. Sin registrarse.</p>
+          <h1>Calendario tributario 2027 por NIT</h1>
+          <p class="t-lead">Pegue los NIT de sus clientes y vea, ordenado por fecha, cuándo vencen la retención en la fuente, el IVA, la renta y la información exógena de cada uno. Sin registrarse.</p>
         </div>
         <div class="dl-card">
-          <div class="dl-card__file"><img src="favicon.svg" alt="" width="40" height="40"><div><b>Fechas según la DIAN</b><span>Calendario Tributario 2026 y Resolución 000227 de 2025</span></div></div>
+          <div class="dl-card__file"><img src="favicon.svg" alt="" width="40" height="40"><div><b>Fechas según la norma</b><span>Decreto 2229 de 2023 y Resolución DIAN 000227 de 2025</span></div></div>
           <p class="t-small">Los NIT que escriba se quedan en su navegador: esta página no los envía a ninguna parte.</p>
         </div>
       </div>
@@ -83,8 +82,10 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
         <nav class="doc-toc" aria-label="En esta página">
           <p class="t-label">En esta página</p>
           <a href="#consultar">Consultar por NIT</a>
-          <a href="#tabla">Retención e IVA por dígito</a>
-          <a href="#exogena">Exógena 2026 por dígitos</a>
+          <a href="#tabla">Retención e IVA por mes</a>
+          <a href="#renta">Renta</a>
+          <a href="#exogena">Información exógena</a>
+          <a href="#preguntas">De dónde salen las fechas</a>
           <a href="#cuadrix">Que se lo recuerde Cuadrix</a>
         </nav>
         <div class="prose">
@@ -96,8 +97,16 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
               <legend class="t-small muted" style="margin-bottom:8px">Además de la retención, mostrar:</legend>
               <label><input type="checkbox" id="venc-bim" checked> IVA bimestral</label>
               <label><input type="checkbox" id="venc-cua"> IVA cuatrimestral</label>
-              <label><input type="checkbox" id="venc-exo" checked> Información exógena 2026</label>
+              <label><input type="checkbox" id="venc-ren" checked> Renta</label>
+              <label><input type="checkbox" id="venc-exo" checked> Información exógena</label>
             </fieldset>
+            <label class="venc-periodo">Fechas
+              <select id="venc-periodo">
+                <option value="pronto">Próximos 2 meses</option>
+                <option value="todo">Todo 2027</option>
+                {MESES.map((m, i) => <option value={String(i + 1).padStart(2, "0")}>{m.mes}</option>)}
+              </select>
+            </label>
             <div class="venc-acciones">
               <button class="btn btn--primary" type="submit">Ver vencimientos</button>
               <button class="btn" type="button" id="venc-ejemplo">Probar con un ejemplo</button>
@@ -106,23 +115,33 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
             <p class="venc-error" id="venc-error" role="alert" hidden></p>
           </form>
           <div id="venc-resultado" aria-live="polite"></div>
-          <p class="venc-aviso">Si el NIT trae el dígito de verificación, escríbalo después de un guion (900123456-7): la fecha depende de los dígitos <strong>antes</strong> del guion. Si un cliente es gran contribuyente, escriba GC al final de su línea: su plazo de exógena es otro. Compruebe siempre con el calendario de la DIAN antes de presentar.</p>
+          <p class="venc-aviso">Si el NIT trae el dígito de verificación, escríbalo después de un guion (900123456-7): la fecha depende de los dígitos <strong>antes</strong> del guion. Los NIT de 9 cifras que empiezan por 8 o 9 se toman como persona jurídica y los demás, como persona natural. Si un cliente es gran contribuyente, escriba GC al final de su línea: sus plazos de renta y exógena son otros. Compruebe siempre en dian.gov.co antes de presentar.</p>
 
-          <h2 id="tabla">Retención e IVA por último dígito del NIT</h2>
+          <h2 id="tabla">Retención en la fuente e IVA de 2027, por último dígito del NIT</h2>
+          <p>Busque el mes y la columna del último dígito: el número es el día en que vence.</p>
+          <TablaDigitos filas={MESES} titulo="Retención en la fuente e IVA de 2027 por último dígito del NIT" />
+          <p class="venc-aviso">En enero, mayo y septiembre vencen el IVA bimestral y el cuatrimestral en las mismas fechas: a cada cliente le toca solo uno, según su régimen.</p>
+
+          <h2 id="renta">Renta del año gravable 2026</h2>
+          <h3>Personas jurídicas</h3>
+          <TablaDigitos filas={RENTA_JURIDICAS} titulo="Renta de personas jurídicas por último dígito del NIT" />
+          <h3>Grandes contribuyentes</h3>
+          <TablaDigitos filas={RENTA_GRANDES} titulo="Renta de grandes contribuyentes por último dígito del NIT" />
+          <h3>Personas naturales</h3>
+          <p>Va por los dos últimos dígitos. No todas deben declarar: revise si su cliente está obligado.</p>
           <div class="venc-tabla-caja">
-            <table class="venc-digitos">
-              <thead><tr><th>Último dígito</th><th>Retención de diciembre e IVA<br>(vence en enero de 2027)</th></tr></thead>
+            <table class="venc-digitos venc-digitos--exo">
+              <thead><tr><th>Dos últimos dígitos</th><th>Hasta el</th><th>Dos últimos dígitos</th><th>Hasta el</th></tr></thead>
               <tbody>
-                {["1","2","3","4","5","6","7","8","9","0"].map((d, i) => (
-                  <tr><td>{d}</td><td>{largo(ENE_2027[i])}</td></tr>
+                {Array.from({ length: 25 }, (_, i) => (
+                  <tr><td>{par(i)}</td><td>{largo(naturales[i])}</td><td>{par(i + 25)}</td><td>{largo(naturales[i + 25])}</td></tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p class="venc-aviso">Fuente: DIAN, Calendario Tributario 2026 (Decreto 2229 de 2023). Cuando la DIAN publique el calendario de 2027, lo agregamos aquí.</p>
 
-          <h2 id="exogena">Información exógena 2026, por los dígitos del NIT</h2>
-          <p>Es la información del año gravable 2026 que se presenta en 2027. No todos deben presentarla: revise si cada cliente está obligado.</p>
+          <h2 id="exogena">Información exógena del año gravable 2026</h2>
+          <p>Se presenta en 2027. No todos deben presentarla: revise si cada cliente está obligado.</p>
           <h3>Personas jurídicas y naturales</h3>
           <div class="venc-tabla-caja">
             <table class="venc-digitos venc-digitos--exo">
@@ -145,12 +164,19 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
               </tbody>
             </table>
           </div>
-          <p class="venc-aviso">Fuente: Resolución DIAN 000227 de 2025, artículo 1.3.9.1.3. La norma fija el plazo en días hábiles y aquí están contados con los festivos de 2027; la DIAN aún no ha publicado las fechas una por una. Para los grandes contribuyentes terminados en 1 y 2 hay publicaciones que cuentan un día hábil más: aquí va la fecha más temprana. Confírmelas en dian.gov.co.</p>
+
+          <h2 id="preguntas">De dónde salen las fechas</h2>
+          <h3>¿La DIAN ya publicó el calendario de 2027?</h3>
+          <p>El 24 de diciembre de 2026 todavía no. Las fechas de enero sí salen de su Calendario Tributario 2026. Para el resto no hace falta un decreto nuevo: el <a href="https://normograma.dian.gov.co/dian/compilacion/docs/decreto_2229_2023.htm">Decreto 2229 de 2023</a> dejó los plazos fijos en días hábiles para cada año, y aquí están contados con los festivos de 2027. Los de exógena salen de la Resolución DIAN 000227 de 2025, artículo 1.3.9.1.3.</p>
+          <h3>¿Por qué abril y julio pueden verse distintos en otras páginas?</h3>
+          <p>El viernes 16 de abril es día cívico y el lunes 12 de julio es un festivo creado en 2026. Ese año la DIAN no contó ninguno de los dos como día hábil (comunicados <a href="https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-031-2026.aspx">031</a> y <a href="https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-092-2026.aspx">092</a>), y aquí tampoco se cuentan. Si alguna de esas normas cambia, los plazos de ese mes se adelantan un día hábil.</p>
+          <h3>¿Trae los plazos del régimen SIMPLE?</h3>
+          <p>No. Los contribuyentes del SIMPLE tienen otros plazos para su declaración anual, sus anticipos y el IVA. Consúltelos en dian.gov.co.</p>
 
           <h2 id="cuadrix">Que se lo recuerde Cuadrix, cliente por cliente</h2>
           <p>Cuadrix es un programa de Windows para despachos contables. Al crear cada cliente arma sus vencimientos DIAN según el NIT, le pide los documentos del cierre o de la exógena por correo o WhatsApp y le avisa cuando llegan.</p>
           <div class="note">
-            <p><strong>Piloto gratis por un mes.</strong> Los despachos que lo prueben ahora conservan un descuento de por vida cuando se fije el precio.</p>
+            <p><strong>Gratis por 2 semanas, sin tarjeta.</strong> Los despachos que lo prueben ahora conservan un descuento de por vida cuando se fije el precio.</p>
           </div>
           <div class="venc-acciones" style="margin-top:var(--s-5)">
             <a class="btn btn--primary btn--lg" href="descargar.html">Descargar Cuadrix gratis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -161,7 +187,7 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
     </div>
   </section>
 </main>
-<script is:inline define:vars={{ reglas, exogena, ejemplo }}>
+<script is:inline define:vars={{ reglas, exogena, naturales, ejemplo, enlace }}>
 (() => {
   const DIGITOS = ["1","2","3","4","5","6","7","8","9","0"];
   const $ = (id) => document.getElementById(id);
@@ -169,17 +195,21 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
   let filas = [];
 
+  const PESOS = [3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71];
+  const verificacion = (nit) => { const r = [...nit].reverse().reduce((t, x, i) => t + Number(x) * PESOS[i], 0) % 11; return String(r > 1 ? 11 - r : r); };
   // Una línea: «Nombre, 900.123.456-7» o «900123456». Toma el último número largo (5+ cifras) como NIT.
   function leerLinea(linea) {
     const limpia = linea.trim();
     if (!limpia) return null;
     const m = [...limpia.matchAll(/(\d[\d.\s]{3,}\d)(?:\s*-\s*(\d))?/g)].pop();
     if (!m) return { error: limpia };
-    const nit = m[1].replace(/[.\s]/g, "");
+    let nit = m[1].replace(/[.\s]/g, ""), dv = m[2];
+    // Diez cifras que empiezan por 8 o 9: es un NIT de empresa con el dígito de verificación pegado, sin guion.
+    if (!dv && /^[89]\d{9}$/.test(nit) && verificacion(nit.slice(0, 9)) === nit[9]) { dv = nit[9]; nit = nit.slice(0, 9); }
     const GC = /\bGC\b|\bgran(des)? contribuyentes?\b/gi, grande = limpia.search(GC) >= 0;
     if (nit.length < 5 || nit.length > 12) return { error: limpia };
     const nombre = (limpia.slice(0, m.index) + limpia.slice(m.index + m[0].length)).replace(GC, "").replace(/\bnit\b\.?:?/i, "").replace(/^[\s,;:\-–]+|[\s,;:\-–]+$/g, "").trim();
-    return { nombre: nombre || "Sin nombre", nit: m[2] ? `${nit}-${m[2]}` : nit, digito: nit.slice(-1), dos: Number(nit.slice(-2)), grande };
+    return { nombre: nombre || "Sin nombre", nit: dv ? `${nit}-${dv}` : nit, digito: nit.slice(-1), dos: Number(nit.slice(-2)) || 100, grande, juridica: /^[89]\d{8}$/.test(nit) };
   }
 
   const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
@@ -188,22 +218,30 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
 
   function calcular(e) {
     if (e) e.preventDefault();
-    const iva = { todos: true, iva_bimestral: $("venc-bim").checked, iva_cuatrimestral: $("venc-cua").checked };
+    const ver = { iva_bimestral: $("venc-bim").checked, iva_cuatrimestral: $("venc-cua").checked, renta: $("venc-ren").checked, exogena: $("venc-exo").checked };
+    const periodo = $("venc-periodo").value, limite = new Date(hoy); limite.setMonth(limite.getMonth() + 2);
+    const enPeriodo = (iso) => { if (periodo === "todo") return true; if (periodo !== "pronto") return iso.slice(5, 7) === periodo; const x = new Date(iso + "T00:00:00"); return x >= hoy && x <= limite; };
     const clientes = [], malas = [];
     for (const l of area.value.split(/\r?\n/)) { const r = leerLinea(l); if (!r) continue; r.error ? malas.push(r.error) : clientes.push(r); }
     error.hidden = !malas.length;
     error.textContent = malas.length ? `No encontré un NIT en: ${malas.slice(0, 3).join(" · ")}${malas.length > 3 ? " …" : ""}` : "";
-    filas = [];
+    const todas = [];
     for (const c of clientes) {
       const i = DIGITOS.indexOf(c.digito);
-      for (const r of reglas) if (iva[r.aplica]) filas.push({ ...c, fecha: r.fechas[i], obligacion: r.obligacion, periodo: r.periodo });
-      if ($("venc-exo").checked) filas.push({ ...c, obligacion: "Información exógena", periodo: `Año gravable 2026, ${c.grande ? "gran contribuyente" : "si está obligado"}`,
-        fecha: c.grande ? exogena.grandes[i] : exogena.demas[Math.floor(((c.dos || 100) - 1) / 5)], exogena: true });
+      const toca = { todos: true, iva_bimestral: ver.iva_bimestral, iva_cuatrimestral: ver.iva_cuatrimestral, gran: ver.renta && c.grande, juridica: ver.renta && !c.grande && c.juridica };
+      const tipo = c.grande ? "gran contribuyente" : c.juridica ? "persona jurídica" : "persona natural, si está obligado";
+      for (const r of reglas) if (toca[r.aplica]) todas.push({ ...c, fecha: r.fechas[i], obligacion: r.obligacion, periodo: r.obligacion.startsWith("Renta") ? `${r.periodo}, ${tipo}` : r.periodo });
+      if (ver.renta && !c.grande && !c.juridica) todas.push({ ...c, fecha: naturales[Math.floor((c.dos - 1) / 2)], obligacion: "Renta", periodo: `Año gravable 2026, ${tipo}` });
+      if (ver.exogena) todas.push({ ...c, obligacion: "Información exógena", periodo: `Año gravable 2026, ${c.grande ? tipo : "si está obligado"}`, fecha: c.grande ? exogena.grandes[i] : exogena.demas[Math.floor((c.dos - 1) / 5)] });
     }
+    filas = todas.filter((f) => enPeriodo(f.fecha));
     filas.sort((a, b) => a.fecha.localeCompare(b.fecha) || a.nombre.localeCompare(b.nombre, "es"));
     salida.replaceChildren();
     copiar.hidden = !filas.length;
-    if (!filas.length) return;
+    if (!filas.length) {
+      if (!clientes.length) { if (!malas.length) { error.hidden = false; error.textContent = "Escriba al menos un NIT."; } return; }
+      const p = document.createElement("p"); p.className = "venc-aviso"; p.textContent = "No hay vencimientos en ese periodo. Elija «Todo 2027» para verlos todos."; salida.appendChild(p); return;
+    }
     const caja = document.createElement("div"); caja.className = "venc-tabla-caja";
     const t = document.createElement("table"); t.className = "venc-tabla";
     t.innerHTML = "<thead><tr><th>Fecha</th><th>Cliente</th><th>Obligación</th></tr></thead>";
@@ -218,14 +256,15 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
     t.appendChild(tb); caja.appendChild(t); salida.appendChild(caja);
     const n = clientes.length;
     const p = document.createElement("p"); p.className = "venc-aviso";
-    p.textContent = `${n} ${n === 1 ? "cliente" : "clientes"}, ${filas.length} vencimientos. En color, los de los próximos 7 días; tachados, los que ya pasaron.${filas.some((f) => f.exogena) ? " Las fechas de exógena están contadas por días hábiles: confírmelas en dian.gov.co." : ""}`;
+    p.textContent = `${n} ${n === 1 ? "cliente" : "clientes"}, ${filas.length} ${filas.length === 1 ? "vencimiento" : "vencimientos"}${periodo === "pronto" ? ` en los próximos 2 meses, de ${todas.length} en 2027` : ""}. En color, los de los próximos 7 días${filas.some((f) => new Date(f.fecha + "T00:00:00") < hoy) ? "; tachados, los que ya pasaron" : ""}. Compruebe siempre en dian.gov.co.`;
     salida.appendChild(p);
   }
 
   form.addEventListener("submit", calcular);
+  for (const id of ["venc-bim", "venc-cua", "venc-ren", "venc-exo", "venc-periodo"]) $(id).addEventListener("change", () => { if (area.value.trim()) calcular(); });
   $("venc-ejemplo").addEventListener("click", () => { area.value = ejemplo; calcular(); });
   copiar.addEventListener("click", async () => {
-    const texto = "Vencimientos DIAN\n" + filas.map((f) => `${fmt(f.fecha)} · ${f.nombre} (${f.nit}) · ${f.obligacion}, ${f.periodo}`).join("\n") + (filas.some((f) => f.exogena) ? "\n\nExógena: fechas contadas por días hábiles, confirmar en dian.gov.co." : "") + "\n\nHecho con cuadrix-sitio.darw-mun.workers.dev/vencimientos";
+    const texto = "Vencimientos DIAN\n" + filas.map((f) => `${fmt(f.fecha)} · ${f.nombre} (${f.nit}) · ${f.obligacion}, ${f.periodo}`).join("\n") + `\n\nConfirme las fechas en dian.gov.co.\nHecho con ${enlace}`;
     try { await navigator.clipboard.writeText(texto); copiar.textContent = "Copiado"; setTimeout(() => (copiar.textContent = "Copiar para WhatsApp"), 2000); }
     catch { copiar.textContent = "No se pudo copiar"; }
   });

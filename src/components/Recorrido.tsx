@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { fuente } from "../data/capturas";
 
-// Recorrido por las pantallas reales de Cuadrix 0.1.10. Cambia solo cuando el contador elige una
+// Recorrido por las pantallas reales de Cuadrix 0.1.11. Cambia solo cuando el contador elige una
 // pestaña (clic, flechas del teclado o un enlace #pantalla-…); nunca avanza solo.
 type Pantalla = { id: string; img: string; pestana: string; texto: string; alt: string };
 
@@ -39,8 +39,8 @@ const pantallas: Pantalla[] = [
     id: "calendario",
     img: "calendario",
     pestana: "Calendario DIAN",
-    texto: "La retención y el IVA de enero de 2027 y la información exógena de 2026 quedan asignados a cada cliente según su NIT, con aviso 7 días antes.",
-    alt: "El calendario de Cuadrix: retención en la fuente e IVA de enero de 2027 con la fecha de cada cliente según su NIT",
+    texto: "La retención, el IVA, la renta y la información exógena de 2027 quedan asignados a cada cliente según su NIT, con aviso 7 días antes.",
+    alt: "El calendario de Cuadrix: la retención y el IVA de cada cliente en 2027, según su NIT",
   },
   {
     id: "factura",
