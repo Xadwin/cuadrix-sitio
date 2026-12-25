@@ -4,6 +4,7 @@ import Flecha from "../components/Flecha.astro";
 import Captura from "../components/Captura.astro";
 import HeroCaptura from "../components/HeroCaptura.tsx";
 import Recorrido from "../components/Recorrido.tsx";
+import { PRECIO, PRECIO_PILOTO } from "../data/sitio";
 import "../styles/inicio.css";
 ---
 <Base
@@ -24,14 +25,14 @@ import "../styles/inicio.css";
            mark: el logo del cliente, palette: colores del logo (brand: #f7faf8 / #10231a / #0f7a4f),
            type geist, radius soft, ground sage, effect grain-gradient en el marco del hero
      moments: word-highlight en la frase de #para-que, iris-opens en #datos
-     capturas: pantallas reales de Cuadrix 0.1.11 (capturas-app/), con clientes de ejemplo -->`} /></Fragment>
+     capturas: pantallas reales de Cuadrix 0.1.12 (capturas-app/), con clientes de ejemplo -->`} /></Fragment>
 
   <main id="contenido">
     <!-- HERO: split. La pantalla de Inicio real de Cuadrix sobre el efecto grain-gradient -->
     <section class="hero hero--split" data-enter aria-labelledby="hero-h">
       <div class="wrap"><div class="hero-text grid hero__grid">
         <div class="hero__text span-5">
-          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Versión 0.1.11, gratis 2 semanas en el piloto</p>
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Versión 0.1.12, gratis 2 semanas en el piloto</p>
           <h1 id="hero-h">Documentos y vencimientos para contadores</h1>
           <p class="hero__lead">Cuadrix pide a sus clientes los documentos del mes, marca lo que falta y le avisa cada vencimiento DIAN según el último dígito del NIT.</p>
           <div class="btn-row"><a class="btn btn--primary" href="descargar.html">Descargar Cuadrix<Flecha /></a></div>
@@ -47,7 +48,7 @@ import "../styles/inicio.css";
       <div class="wrap">
         <div class="grid">
           <h2 class="span-5" id="recorrido-h">Cuadrix por dentro, pantalla por pantalla</h2>
-          <p class="span-6 start-7 t-lead">Pantallas reales de la versión 0.1.11. Los clientes son de ejemplo, porque los datos de cada despacho no salen de su equipo.</p>
+          <p class="span-6 start-7 t-lead">Pantallas reales de la versión 0.1.12. Los clientes son de ejemplo, porque los datos de cada despacho no salen de su equipo.</p>
         </div>
         <Recorrido client:load />
       </div>
@@ -113,13 +114,13 @@ import "../styles/inicio.css";
       <div class="wrap">
         <div class="grid grid--top">
           <div class="span-5 stack-4">
-            <h2 id="precio-h">Precio del piloto: 0 pesos por 2 semanas</h2>
+            <h2 id="precio-h">Gratis 2 semanas, después {PRECIO} al año</h2>
             <p><a class="link" href="terminos.html">Términos del piloto</a></p>
           </div>
           <div class="span-6 start-7 stack-4">
-            <p class="t-lead">Sin registrar tarjetas. Antes de cobrar le avisamos el precio, y quienes participen en el piloto conservan un descuento de por vida.</p>
+            <p class="t-lead">Si crea su cuenta durante el piloto, le queda en {PRECIO_PILOTO} al año de por vida, un 25 % menos. Es un precio por firma, en pesos colombianos. No registra tarjetas ni hay cobros automáticos.</p>
             <ul class="rows rows--2">
-              <li><span class="rows__name">Todas las funciones del programa</span></li>
+              <li><span class="rows__name">Todas las funciones, clientes sin límite</span></li>
               <li><span class="rows__name">Al terminar, no se bloquea</span></li>
               <li><span class="rows__name">Sus datos siguen en su equipo</span></li>
               <li><span class="rows__name">Usted decide si continúa</span></li>
@@ -127,7 +128,7 @@ import "../styles/inicio.css";
           </div>
         </div>
         <div class="frame frame--lit fill cx-plan-frame">
-          <Captura class="cx-plan-img" nombre="planes" sizes="(max-width: 639px) 700px, 900px" alt="La pantalla Programa piloto de Cuadrix: gratis durante el piloto, sin tarjetas, y descuento de por vida para quienes participaron" />
+          <Captura class="cx-plan-img" nombre="planes" sizes="(max-width: 639px) 700px, 900px" alt="La pantalla Programa piloto de Cuadrix: la prueba es gratis, el precio del plan anual y el botón para activarlo por WhatsApp" />
         </div>
       </div>
     </section>

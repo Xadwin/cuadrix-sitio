@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import TablaDigitos from "../components/TablaDigitos.astro";
 import { EXOGENA as exogena, MESES, REGLAS as reglas, RENTA_GRANDES, RENTA_JURIDICAS, RENTA_NATURALES as naturales } from "../data/calendario2027";
-import { SITIO } from "../data/sitio";
+import { PRECIO, PRECIO_PILOTO, SITIO } from "../data/sitio";
 
 const rango = (i) => `${String(i * 5 + 1).padStart(2, "0")} a ${String((i * 5 + 5) % 100).padStart(2, "0")}`;
 const par = (i) => `${String(i * 2 + 1).padStart(2, "0")} y ${String((i * 2 + 2) % 100).padStart(2, "0")}`;
@@ -176,7 +176,7 @@ const ejemplo = "Panadería La Espiga, 900123456-7\nFerretería El Tornillo, 811
           <h2 id="cuadrix">Que se lo recuerde Cuadrix, cliente por cliente</h2>
           <p>Cuadrix es un programa de Windows para despachos contables. Al crear cada cliente arma sus vencimientos DIAN según el NIT, le pide los documentos del cierre o de la exógena por correo o WhatsApp y le avisa cuando llegan.</p>
           <div class="note">
-            <p><strong>Gratis por 2 semanas, sin tarjeta.</strong> Los despachos que lo prueben ahora conservan un descuento de por vida cuando se fije el precio.</p>
+            <p><strong>Gratis por 2 semanas, sin tarjeta.</strong> Después cuesta {PRECIO} al año. Si crea su cuenta durante el piloto, le queda en {PRECIO_PILOTO} al año de por vida.</p>
           </div>
           <div class="venc-acciones" style="margin-top:var(--s-5)">
             <a class="btn btn--primary btn--lg" href="descargar.html">Descargar Cuadrix gratis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>

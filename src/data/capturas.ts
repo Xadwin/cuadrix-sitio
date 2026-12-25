@@ -1,4 +1,4 @@
-// Capturas reales de Cuadrix 0.1.11 (scripts/capturas.mjs las recorta desde capturas-app/).
+// Capturas reales de Cuadrix 0.1.12 (scripts/capturas.mjs las recorta desde capturas-app/).
 // Los clientes que aparecen son de ejemplo: los datos reales de los despachos no se publican.
 export type Captura = { anchos: number[]; w: number; h: number };
 
@@ -14,7 +14,7 @@ export const capturas: Record<string, Captura> = {
   factura: { anchos: [2000, 1200, 800], w: 2000, h: 1251 },
   "factura-pdf": { anchos: [2000, 1200, 800], w: 2000, h: 1251 },
   registro: { anchos: [1400, 900, 600], w: 1400, h: 1325 },
-  planes: { anchos: [2000, 1200, 700], w: 2000, h: 700 },
+  planes: { anchos: [2000, 1200, 700], w: 2000, h: 898 },
   nube: { anchos: [1400, 900, 600], w: 1400, h: 617 },
   ayuda: { anchos: [1600, 1000, 700], w: 1600, h: 1001 },
   notificaciones: { anchos: [2000, 1200, 800], w: 2000, h: 1251 },
